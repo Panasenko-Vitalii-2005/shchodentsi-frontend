@@ -101,7 +101,7 @@ export default function Footer({ variant = 'default' }: FooterProps) {
           </nav>
         </div>
 
-        <p className={styles.copyright}>© 2027 Щоденці. Усі права захищені.</p>
+        <p className={styles.copyright}>© 2025 Щоденці. Усі права захищені.</p>
       </div>
     </footer>
   );
