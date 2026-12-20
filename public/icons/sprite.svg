@@ -1,0 +1,7 @@
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<symbol id="icon-bookmark" viewBox="0 0 27 32">
+<path d="M12.71 27.463l-8.477 3.627c-1.009 0.435-1.967 0.353-2.873-0.245s-1.36-1.445-1.36-2.539v-25.267c0-0.821 0.3-1.532 0.901-2.135s1.309-0.904 2.127-0.904h19.364c0.821 0 1.532 0.301 2.135 0.904s0.904 1.314 0.904 2.135v25.267c0 1.095-0.455 1.941-1.365 2.539s-1.869 0.68-2.879 0.245l-8.477-3.627zM12.71 24.223l9.682 4.082v-25.267h-19.364v25.267l9.682-4.082zM12.71 3.039v0z"></path>
+</symbol>
+</defs>
+</svg>
