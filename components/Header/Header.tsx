@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './Header.module.css';
 
@@ -10,9 +10,36 @@ interface HeaderProps {
 
 export default function Header({ variant = 'default' }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // TODO: підключити реальний стан авторизації, коли він з'явиться
+  const isAuthenticated = false;
 
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+
+    const desktopQuery = window.matchMedia('(min-width: 1440px)');
+    const handleDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    desktopQuery.addEventListener('change', handleDesktop);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      desktopQuery.removeEventListener('change', handleDesktop);
+    };
+  }, [isMenuOpen]);
 
   if (variant === 'auth') {
     return (
@@ -69,26 +96,52 @@ export default function Header({ variant = 'default' }: HeaderProps) {
         </div>
 
         <div className={styles.mobileActions}>
-          <Link href="/new-article" className={styles.publishBtn}>
-            Опублікувати історію
-          </Link>
+          {isAuthenticated && (
+            <Link href="/new-article" className={styles.publishBtn}>
+              Опублікувати історію
+            </Link>
+          )}
 
           <button
             type="button"
             className={styles.burgerBtn}
-            onClick={toggleMenu}
-            aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
+            onClick={openMenu}
+            aria-label="Відкрити меню"
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
             <svg width="24" height="24">
-              <use href={`/icons/icons.svg#${isMenuOpen ? 'icon-close' : 'icon-menu'}`} />
+              <use href="/icons/icons.svg#icon-menu" />
             </svg>
           </button>
         </div>
       </div>
 
-      {isMenuOpen && (
-        <div className={styles.mobileMenu}>
+      <div
+        id="mobile-menu"
+        className={`${styles.mobileMenu} ${isMenuOpen ? styles.mobileMenuOpen : ''}`}
+        inert={!isMenuOpen}
+      >
+        <div className={styles.container}>
+          <Link href="/" className={styles.logo} aria-label="Щоденці" onClick={closeMenu}>
+            <svg className={styles.logoIcon} width="112" height="32">
+              <use href="/icons/icons.svg#icon-company-logo" />
+            </svg>
+          </Link>
+
+          <button
+            type="button"
+            className={styles.burgerBtn}
+            onClick={closeMenu}
+            aria-label="Закрити меню"
+          >
+            <svg width="24" height="24">
+              <use href="/icons/icons.svg#icon-close" />
+            </svg>
+          </button>
+        </div>
+
+        <div className={styles.mobileMenuBody}>
           <nav aria-label="Мобільна навігація">
             <ul className={styles.mobileNavList}>
               <li>
@@ -118,7 +171,7 @@ export default function Header({ variant = 'default' }: HeaderProps) {
             </Link>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
