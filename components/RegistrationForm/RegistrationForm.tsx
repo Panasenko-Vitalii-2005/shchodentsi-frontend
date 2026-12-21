@@ -27,6 +27,7 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .trim()
     .required('Введіть пошту')
+    .email('Введіть коректну пошту')
     .matches(/^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/, {
       message: 'Введіть коректну пошту',
       excludeEmptyString: true,
