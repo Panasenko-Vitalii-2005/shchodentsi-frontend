@@ -1,0 +1,215 @@
+.header {
+  position: relative;
+  background-color: #fbf5ff;
+}
+
+.container {
+  width: 100%;
+  max-width: 375px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  color: #000000;
+}
+
+.logoIcon {
+  fill: currentColor;
+}
+
+.desktopRight {
+  display: none;
+}
+
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.publishBtn {
+  display: none;
+  padding: 8px 10px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  background-color: #9a00ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 250ms ease;
+}
+
+.publishBtn:hover,
+.publishBtn:focus-visible {
+  opacity: 0.85;
+}
+
+.burgerBtn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.burgerBtn svg {
+  fill: currentColor;
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background-color: #fbf5ff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 250ms;
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 250ms ease,
+    visibility 0s;
+}
+
+.mobileMenuBody {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 16px 16px 24px;
+}
+
+.mobileNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.mobileAuthActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileAuthActions .loginBtn,
+.mobileAuthActions .registerBtn {
+  text-align: center;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navLink {
+  color: #000000;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: opacity 250ms ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  opacity: 0.6;
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loginBtn {
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #000000;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 250ms ease;
+}
+
+.registerBtn {
+  padding: 8px 10px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  background-color: #9a00ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 250ms ease;
+}
+
+.loginBtn:hover,
+.loginBtn:focus-visible,
+.registerBtn:hover,
+.registerBtn:focus-visible {
+  opacity: 0.85;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding: 0 32px;
+  }
+
+  .publishBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+    padding: 0 64px;
+  }
+
+  .mobileActions,
+  .mobileMenu {
+    display: none;
+  }
+
+  .desktopRight {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+}
