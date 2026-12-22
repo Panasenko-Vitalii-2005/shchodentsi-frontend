@@ -1,18 +1,14 @@
-import Link from 'next/link';
+import Header from '@/components/Header/Header';
+import Footer from '@/components/Footer/Footer';
 import RegistrationForm from '@/components/RegistrationForm/RegistrationForm';
 import styles from './RegisterPage.module.css';
 
 export default function RegisterPage() {
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.logo}>
-          <svg className={styles.logoIcon} width={24} height={24} aria-hidden="true">
-            <use href="/icons/sprite.svg#icon-bookmark" />
-          </svg>
-          <span className={styles.logoText}>Щоденці</span>
-        </Link>
-      </header>
+      <div className={styles.headerWrap}>
+        <Header variant="auth" />
+      </div>
 
       <main className={styles.main}>
         <div className={styles.container}>
@@ -22,9 +18,9 @@ export default function RegisterPage() {
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <p className={styles.copyright}>© 2027 Щоденці</p>
-      </footer>
+      <div className={styles.footerWrap}>
+        <Footer variant="auth" />
+      </div>
     </div>
   );
 }
