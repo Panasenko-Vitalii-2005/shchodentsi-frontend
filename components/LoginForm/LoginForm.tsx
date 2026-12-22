@@ -1,7 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import toast from 'react-hot-toast';
+import { loginUser } from '@/lib/api/auth';
+import { useAuthStore } from '@/stores/authStore';
 import { Formik, Form, Field, ErrorMessage, type FieldProps } from 'formik';
 import * as Yup from 'yup';
 import styles from './LoginForm.module.css';
@@ -9,12 +13,6 @@ import styles from './LoginForm.module.css';
 interface LoginFormValues {
   email: string;
   password: string;
-}
-
-interface LoginResponse {
-  status: number;
-  message: string;
-  data: unknown;
 }
 
 const validationSchema = Yup.object({
@@ -31,6 +29,8 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginForm() {
+  const router = useRouter();
+  const setUser = useAuthStore((state) => state.setUser);
   const handleSubmit = async (values: LoginFormValues) => {
     const payload = {
       email: values.email.trim().toLowerCase(),
@@ -38,22 +38,20 @@ export default function LoginForm() {
     };
 
     try {
-      const response = await axios.post<LoginResponse>('/api/auth/login', payload, {
-        withCredentials: true,
-      });
-
-      console.info('HTTP-статус відповіді:', response.status);
+      const response = await loginUser(payload);
+      setUser(response.data);
+      router.push('/profile');
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const status = error.response?.status;
 
         if (status === 401) {
-          console.info('Неправильна пошта або пароль');
+          toast.error('Неправильна пошта або пароль');
         } else {
-          console.info('Помилка авторизації. HTTP-статус:', status);
+          toast.error('Не вдалося увійти. Спробуйте ще раз.');
         }
       } else {
-        console.error('Сталася неочікувана помилка авторизації');
+        toast.error('Сталася неочікувана помилка. Спробуйте ще раз.');
       }
     }
   };
