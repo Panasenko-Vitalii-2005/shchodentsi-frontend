@@ -6,7 +6,7 @@
 
 .page {
   flex: 1;
-  padding: 112px 20px 40px;
+  padding: 64px 20px 40px;
 }
 
 .content {
@@ -32,7 +32,10 @@
 
 @media (min-width: 768px) {
   .page {
-    padding: 96px 32px 48px;
+    width: 100%;
+    max-width: 704px;
+    margin: 0 auto;
+    padding: 64px 30px 48px;
   }
 
   .content {
@@ -45,6 +48,11 @@
 }
 
 @media (min-width: 1440px) {
+  .page {
+    max-width: 1312px;
+    padding: 64px 0 48px;
+  }
+
   .title {
     font-size: 52px;
   }
