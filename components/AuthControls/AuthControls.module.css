@@ -1,0 +1,76 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mobile {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+.primary,
+.secondary {
+  padding: 8px 10px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 250ms ease;
+}
+.primary {
+  border-color: #9a00ff;
+  background: #9a00ff;
+  color: #fff;
+}
+.secondary {
+  background: rgb(0 0 0 / 5%);
+  color: #000;
+}
+.primary:hover,
+.secondary:hover,
+.user:hover,
+.logout:hover {
+  opacity: 0.8;
+}
+.user {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.name {
+  max-width: 140px;
+  overflow-wrap: anywhere;
+}
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #ead6ff;
+  object-fit: cover;
+}
+.logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 5%);
+}
+.error {
+  max-width: 260px;
+  font-size: 14px;
+}
+.controls a:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid #570099;
+  outline-offset: 3px;
+}

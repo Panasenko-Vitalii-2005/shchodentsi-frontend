@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import AuthControls from '@/components/AuthControls/AuthControls';
+import { useAuthStore } from '@/stores/authStore';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -10,8 +12,7 @@ interface HeaderProps {
 
 export default function Header({ variant = 'default' }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // TODO: підключити реальний стан авторизації, коли він з'явиться
-  const isAuthenticated = false;
+  const isAuthenticated = useAuthStore((state) => state.status === 'authenticated');
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
@@ -86,12 +87,7 @@ export default function Header({ variant = 'default' }: HeaderProps) {
           </nav>
 
           <div className={styles.authActions}>
-            <Link href="/auth/login" className={styles.loginBtn}>
-              Вхід
-            </Link>
-            <Link href="/auth/register" className={styles.registerBtn}>
-              Реєстрація
-            </Link>
+            <AuthControls />
           </div>
         </div>
 
@@ -163,12 +159,7 @@ export default function Header({ variant = 'default' }: HeaderProps) {
           </nav>
 
           <div className={styles.mobileAuthActions}>
-            <Link href="/auth/login" className={styles.loginBtn} onClick={closeMenu}>
-              Вхід
-            </Link>
-            <Link href="/auth/register" className={styles.registerBtn} onClick={closeMenu}>
-              Реєстрація
-            </Link>
+            <AuthControls onNavigate={closeMenu} mobile />
           </div>
         </div>
       </div>
