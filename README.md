@@ -47,6 +47,7 @@ Open http://localhost:3000.
 - `npm run start` — production server
 - `npm run format` — format source files
 - `npm run format:check` — check formatting
+- `npm test` — session proxy, auth state and user interface tests
 
 ## Project Structure
 
@@ -68,8 +69,18 @@ Do not commit `.env` or other files containing secrets.
 
 ## Development Status
 
-Initial project foundation and page placeholders.
-Authentication, route protection, API integration and UI are pending.
+Session restoration and logout are implemented. The app checks `/api/users/me`
+on initial load, navigation and window focus. It restores the user in Zustand
+without storing credentials or a persisted authentication flag in localStorage.
+Private page content waits for this check; service failures show a retry action
+instead of signing the user out. Header controls reflect the actual session.
+
+Logout requires confirmation, calls the backend, clears authentication cookies,
+the user state and React Query cache, and redirects to the home page. A failed
+logout keeps the user signed in and offers another attempt.
+
+See [session integration](docs/auth-session.md) for the API contract and the
+integration points for login/register forms. Other pages remain placeholders.
 
 ## Deployment
 
