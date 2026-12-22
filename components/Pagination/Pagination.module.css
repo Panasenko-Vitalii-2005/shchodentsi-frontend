@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-electric-violet, #9a00ff);
+  border-radius: 8px;
+  background-color: var(--color-electric-violet, #9a00ff);
+  color: var(--color-white, #ffffff);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  outline: none;
+  background-color: var(--color-electric-violet-lighter, #f1deff);
+  color: var(--color-scheme-1-text, #000000);
+}
+
+.button:active {
+  background-color: var(--color-electric-violet-light, #b84cff);
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 1440px) {
+  .button {
+    font-size: 18px;
+  }
+}
