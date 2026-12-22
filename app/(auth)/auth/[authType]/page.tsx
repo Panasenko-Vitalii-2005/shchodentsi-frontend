@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import RegisterPage from '@/components/RegisterPage/RegisterPage';
 
 interface AuthPageProps {
   params: Promise<{ authType: string }>;
@@ -11,9 +12,13 @@ export default async function AuthPage({ params }: AuthPageProps) {
     notFound();
   }
 
+  if (authType === 'register') {
+    return <RegisterPage />;
+  }
+
   return (
     <main>
-      <h1>{authType === 'login' ? 'Login' : 'Register'}</h1>
+      <h1>Login</h1>
     </main>
   );
 }
