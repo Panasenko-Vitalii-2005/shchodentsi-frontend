@@ -1,0 +1,139 @@
+/* =========================
+   Base styles / Mobile
+========================= */
+
+.section {
+    width: 100%;
+    background-color: #fbf5ff;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 64px 20px;
+
+    box-sizing: border-box;
+}
+
+.title {
+    margin-bottom: 48px;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+
+    color: #000000;
+}
+
+.authorsList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.authorsList> :nth-child(n + 4) {
+    display: none;
+}
+
+.allAuthorsLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 162px;
+    min-height: 48px;
+    margin: 48px auto 0;
+    padding: 6px 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #9a00ff;
+    border-radius: 8px;
+
+    background-color: #9a00ff;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease;
+}
+
+/* Hover */
+
+.allAuthorsLink:hover {
+    background-color: #9a00ff;
+    border-color: #9a00ff;
+}
+
+/* Focus */
+
+.allAuthorsLink:focus-visible {
+    background-color: #9a00ff;
+    outline: 2px solid #3d0066;
+    outline-offset: 2px;
+}
+
+/* Active */
+
+.allAuthorsLink:active {
+    background-color: #3d0066;
+    border-color: #3d0066;
+}
+
+/* =========================
+   Tablet: 768px+
+========================= */
+
+@media screen and (min-width: 768px) {
+    .container {
+        max-width: 768px;
+        padding: 64px 32px;
+    }
+
+    .title {
+        margin-bottom: 48px;
+        font-size: 44px;
+    }
+
+    .authorsList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =========================
+   Desktop: 1440px+
+========================= */
+
+@media screen and (min-width: 1440px) {
+    .container {
+        max-width: 1440px;
+        padding: 72px 64px;
+    }
+
+    .title {
+        font-size: 52px;
+        line-height: 1.2;
+    }
+
+    .authorsList {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .authorsList> :nth-child(n + 4) {
+        display: flex;
+    }
+
+    .allAuthorsLink {
+        width: 179px;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+}
