@@ -20,6 +20,17 @@ export interface RegisterResponse {
   data: AuthUser;
 }
 
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  status: number;
+  message: string;
+  data: AuthUser;
+}
+
 export interface ApiErrorResponse {
   message?: string;
 }

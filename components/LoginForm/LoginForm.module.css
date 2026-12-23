@@ -1,0 +1,106 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-electric-violet, #a000ff);
+}
+
+.submit {
+  width: 100%;
+  height: 44px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-electric-violet, #a000ff);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  filter: brightness(0.9);
+}
+
+.submit:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.registerText {
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.registerLink {
+  text-decoration: underline;
+}
+
+@media (min-width: 1440px) {
+  .label,
+  .registerText {
+    font-size: 18px;
+  }
+
+  .input {
+    height: 43px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+.errorMessage {
+  color: #c93838;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.inputError,
+.inputError:focus {
+  border-color: #c93838;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
