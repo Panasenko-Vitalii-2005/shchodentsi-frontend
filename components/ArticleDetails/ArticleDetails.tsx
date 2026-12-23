@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import axios from 'axios';
 import { Article } from '@/types/article';
+import { useAuthStore } from '@/stores/authStore';
+import { apiClient } from '@/lib/api/client';
 import ErrorWhileSavingModal from '@/components/ErrorWhileSavingModal/ErrorWhileSavingModal';
 import styles from './ArticleDetails.module.css';
 
 interface ArticleDetailsProps {
   article: Article;
-  isAuthenticated?: boolean;
-  initialIsSaved?: boolean;
 }
 
 const formatDate = (rawDate?: string) => {
@@ -23,15 +24,13 @@ const formatDate = (rawDate?: string) => {
   });
 };
 
-export default function ArticleDetails({
-  article,
-  isAuthenticated = false,
-  initialIsSaved = false,
-}: ArticleDetailsProps) {
-  const [isSaved, setIsSaved] = useState(initialIsSaved);
+export default function ArticleDetails({ article }: ArticleDetailsProps) {
+  const { user, isAuthenticated, setUser, clearUser } = useAuthStore();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  const isSaved = Boolean(user?.savedArticles?.includes(article._id));
 
   const authorName =
     article.author?.name ||
@@ -48,7 +47,7 @@ export default function ArticleDetails({
     .filter(Boolean);
 
   const handleToggleSave = async () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !user) {
       setIsAuthModalOpen(true);
       return;
     }
@@ -57,23 +56,33 @@ export default function ArticleDetails({
     setSaveError(null);
 
     try {
-      const method = isSaved ? 'DELETE' : 'POST';
-      const response = await fetch(`/api/users/me/saved/${article._id}`, {
-        method,
-      });
+      const endpoint = `/users/me/saved/${article._id}`;
 
-      if (response.status === 401) {
+      if (isSaved) {
+        await apiClient.delete(endpoint);
+        setUser({
+          ...user,
+          savedArticles: user.savedArticles.filter((id) => id !== article._id),
+        });
+      } else {
+        await apiClient.post(endpoint);
+        setUser({
+          ...user,
+          savedArticles: [...user.savedArticles, article._id],
+        });
+      }
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 401) {
+        clearUser();
         setIsAuthModalOpen(true);
         return;
       }
 
-      if (!response.ok) {
-        throw new Error('Не вдалося оновити збережені статті');
-      }
-
-      setIsSaved((prev) => !prev);
-    } catch (err) {
-      setSaveError(err instanceof Error ? err.message : 'Сталася помилка під час запиту');
+      setSaveError(
+        axios.isAxiosError(err) && err.response?.data?.message
+          ? err.response.data.message
+          : 'Не вдалося оновити збережені статті',
+      );
     } finally {
       setIsSaving(false);
     }

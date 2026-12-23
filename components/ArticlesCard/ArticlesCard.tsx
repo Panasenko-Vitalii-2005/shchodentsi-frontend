@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import axios from 'axios';
 import { Article } from '@/types/article';
+import { useAuthStore } from '@/stores/authStore';
+import { apiClient } from '@/lib/api/client';
 import ErrorWhileSavingModal from '@/components/ErrorWhileSavingModal/ErrorWhileSavingModal';
 import styles from './ArticlesCard.module.css';
 
 interface ArticlesCardProps {
   article: Article;
-  isAuthenticated?: boolean;
-  initialIsSaved?: boolean;
 }
 
 const formatDate = (rawDate?: string) => {
@@ -24,14 +25,12 @@ const formatDate = (rawDate?: string) => {
   });
 };
 
-export default function ArticlesCard({
-  article,
-  isAuthenticated = false,
-  initialIsSaved = false,
-}: ArticlesCardProps) {
-  const [isSaved, setIsSaved] = useState(initialIsSaved);
+export default function ArticlesCard({ article }: ArticlesCardProps) {
+  const { user, isAuthenticated, setUser, clearUser } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const isSaved = Boolean(user?.savedArticles?.includes(article._id));
 
   const categoryName =
     typeof article.category === 'object' ? article.category?.name : article.category || 'Історія';
@@ -47,25 +46,32 @@ export default function ArticlesCard({
   const rating = article.rate ?? article.savedCount ?? 0;
 
   const handleBookmarkClick = async () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !user) {
       setIsModalOpen(true);
       return;
     }
 
     setIsLoading(true);
     try {
-      const method = isSaved ? 'DELETE' : 'POST';
-      const response = await fetch(`/api/users/me/saved/${article._id}`, {
-        method,
-      });
+      const endpoint = `/users/me/saved/${article._id}`;
 
-      if (response.status === 401) {
-        setIsModalOpen(true);
-        return;
+      if (isSaved) {
+        await apiClient.delete(endpoint);
+        setUser({
+          ...user,
+          savedArticles: user.savedArticles.filter((id) => id !== article._id),
+        });
+      } else {
+        await apiClient.post(endpoint);
+        setUser({
+          ...user,
+          savedArticles: [...user.savedArticles, article._id],
+        });
       }
-
-      if (response.ok) {
-        setIsSaved((prev) => !prev);
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 401) {
+        clearUser();
+        setIsModalOpen(true);
       }
     } finally {
       setIsLoading(false);

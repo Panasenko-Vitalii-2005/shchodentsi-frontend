@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { Article } from '@/types/article';
+import { apiClient } from '@/lib/api/client';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 import styles from './Popular.module.css';
 
@@ -15,12 +16,11 @@ interface PopularProps {
 }
 
 const fetchPopularArticles = async (limit: number): Promise<Article[]> => {
-  const response = await fetch(`/api/articles/recommended?limit=${limit}`);
-  if (!response.ok) {
-    throw new Error('Не вдалося завантажити популярні статті');
-  }
+  const response = await apiClient.get('/articles/recommended', {
+    params: { limit },
+  });
 
-  const payload = await response.json();
+  const payload = response.data;
 
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload?.data)) return payload.data;
