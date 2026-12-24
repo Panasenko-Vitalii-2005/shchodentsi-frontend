@@ -6,7 +6,7 @@
 
 .page {
   flex: 1;
-  padding: 64px 20px 40px;
+  padding: var(--space-64) var(--space-20) var(--space-40);
 }
 
 .content {
@@ -16,18 +16,18 @@
 }
 
 .title {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--font-size-auth-title-mobile);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-24);
 }
 
 .subtitle {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--space-32);
 }
 
 @media (min-width: 768px) {
@@ -35,7 +35,7 @@
     width: 100%;
     max-width: 704px;
     margin: 0 auto;
-    padding: 64px 30px 48px;
+    padding: var(--space-64) 30px var(--space-48);
   }
 
   .content {
@@ -43,22 +43,22 @@
   }
 
   .title {
-    font-size: 44px;
+    font-size: var(--font-size-auth-title-tablet);
   }
 }
 
 @media (min-width: 1440px) {
   .page {
-    max-width: 1312px;
-    padding: 64px 0 48px;
+    max-width: var(--container-max-width);
+    padding: var(--space-64) 0 var(--space-48);
   }
 
   .title {
-    font-size: 52px;
+    font-size: var(--font-size-auth-title-desktop);
   }
 
   .subtitle {
-    font-size: 20px;
+    font-size: var(--font-size-lead);
   }
 }
 
