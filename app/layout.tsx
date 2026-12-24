@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import 'modern-normalize/modern-normalize.css';
+import './tokens.css';
 import './globals.css';
 import Providers from '@/components/Providers/Providers';
 
