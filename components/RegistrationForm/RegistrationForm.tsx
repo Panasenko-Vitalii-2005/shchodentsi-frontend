@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
 import * as Yup from 'yup';
 import { registerUser } from '@/lib/api/auth';
+import { useAuthStore } from '@/stores/authStore';
 import type { ApiErrorResponse } from '@/types/auth';
 import styles from './RegistrationForm.module.css';
 
@@ -41,33 +42,20 @@ const validationSchema = Yup.object({
 
 export default function RegistrationForm() {
   const router = useRouter();
-  const [toastError, setToastError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!toastError) {
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      setToastError(null);
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [toastError]);
+  const setUser = useAuthStore((state) => state.setUser);
 
   const handleSubmit = async (
     values: RegisterFormValues,
     { setSubmitting }: FormikHelpers<RegisterFormValues>,
   ) => {
-    setToastError(null);
-
     try {
-      await registerUser({
+      const response = await registerUser({
         name: values.name.trim(),
         email: values.email.trim().toLowerCase(),
         password: values.password,
       });
 
+      setUser(response.data);
       router.push('/profile');
       router.refresh();
     } catch (error) {
@@ -76,14 +64,14 @@ export default function RegistrationForm() {
         const serverMessage = error.response?.data?.message;
 
         if (status === 409) {
-          setToastError('Ця пошта вже зареєстрована');
+          toast.error('Ця пошта вже зареєстрована');
         } else if (serverMessage) {
-          setToastError(serverMessage);
+          toast.error(serverMessage);
         } else {
-          setToastError('Не вдалося зареєструватись. Спробуйте ще раз.');
+          toast.error('Не вдалося зареєструватись. Спробуйте ще раз.');
         }
       } else {
-        setToastError('Сталася невідома помилка. Спробуйте ще раз.');
+        toast.error('Сталася невідома помилка. Спробуйте ще раз.');
       }
     } finally {
       setSubmitting(false);
@@ -92,20 +80,6 @@ export default function RegistrationForm() {
 
   return (
     <div className={styles.wrapper}>
-      {toastError && (
-        <div className={styles.toast} role="alert">
-          <span className={styles.toastText}>{toastError}</span>
-          <button
-            type="button"
-            className={styles.toastClose}
-            aria-label="Закрити сповіщення"
-            onClick={() => setToastError(null)}
-          >
-            ×
-          </button>
-        </div>
-      )}
-
       <Formik
         initialValues={initialValues}
         validationSchema={validationSchema}

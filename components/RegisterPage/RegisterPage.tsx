@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import RegistrationForm from '@/components/RegistrationForm/RegistrationForm';
 import styles from './RegisterPage.module.css';
+import PageTitle from '@/components/PageTitle/PageTitle';
 
 export default function RegisterPage() {
   return (
@@ -16,7 +17,7 @@ export default function RegisterPage() {
 
       <main className={styles.main}>
         <div className={styles.container}>
-          <h1 className={styles.title}>Реєстрація</h1>
+          <PageTitle className={styles.title}>Реєстрація</PageTitle>
           <p className={styles.subtitle}>Покращуємо своє життя разом!</p>
           <RegistrationForm />
         </div>
