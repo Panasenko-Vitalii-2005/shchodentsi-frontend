@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { Article } from '@/types/article';
 import { useAuthStore } from '@/stores/authStore';
 import { apiClient } from '@/lib/api/client';
@@ -72,7 +73,15 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
       if (axios.isAxiosError(err) && err.response?.status === 401) {
         clearUser();
         setIsModalOpen(true);
+        return;
       }
+
+      const errorMessage =
+        axios.isAxiosError(err) && err.response?.data?.message
+          ? err.response.data.message
+          : 'Не вдалося оновити збережені статті. Спробуйте ще раз пізніше.';
+
+      toast.error(errorMessage);
     } finally {
       setIsLoading(false);
     }
