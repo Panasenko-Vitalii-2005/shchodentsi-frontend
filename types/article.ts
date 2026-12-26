@@ -1,20 +1,33 @@
+export interface ArticleAuthor {
+  _id: string;
+  name: string;
+  avatarUrl?: string;
+}
+
 export interface Article {
   _id: string;
-  img: string;
   title: string;
-  article: string;
-  category: string;
-  rate: number;
-  ownerId: string;
-  date: string;
+  article?: string;
+  text?: string;
+  description?: string;
+  img?: string;
+  imageUrl?: string;
+  coverUrl?: string;
+  date?: string;
   createdAt: string;
-  updatedAt: string;
-  savesCount: number;
-  owner: {
-    _id: string;
-    name?: string;
-    avatarUrl?: string;
-  } | null;
+  updatedAt?: string;
+  rate?: number;
+  savedCount?: number;
+  category?:
+    | {
+        _id: string;
+        name: string;
+      }
+    | string;
+  ownerId?: ArticleAuthor | string;
+  author?: ArticleAuthor;
+  owner?: ArticleAuthor | null;
+  savesCount?: number;
 }
 
 export interface ArticlesPageData {
