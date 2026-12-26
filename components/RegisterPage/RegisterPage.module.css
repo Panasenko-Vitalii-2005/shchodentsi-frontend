@@ -29,11 +29,6 @@
 
 .title {
   margin-bottom: 24px;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-align: center;
 }
 
 .subtitle {
@@ -66,10 +61,6 @@
     padding: 64px 32px;
   }
 
-  .title {
-    font-size: 44px;
-  }
-
   .footerWrap footer {
     padding: 0 32px;
   }
@@ -78,10 +69,6 @@
 @media (min-width: 1440px) {
   .main {
     padding: 64px 64px;
-  }
-
-  .title {
-    font-size: 52px;
   }
 
   .subtitle {
