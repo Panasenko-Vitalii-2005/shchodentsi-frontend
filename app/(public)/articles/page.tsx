@@ -1,7 +1,5 @@
-export default function ArticlesPage() {
-  return (
-    <main>
-      <h1>Articles</h1>
-    </main>
-  );
+import ArticlesPage from '@/components/ArticlesPage/ArticlesPage';
+
+export default function Page() {
+  return <ArticlesPage />;
 }

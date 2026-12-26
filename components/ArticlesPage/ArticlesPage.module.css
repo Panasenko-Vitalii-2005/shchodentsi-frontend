@@ -1,0 +1,120 @@
+/* #region Mobile */
+.section {
+  padding: 32px 20px 64px;
+  background-color: var(--color-scheme-2-background, #fbf5ff);
+  font-family: var(--font-family, 'Inter', sans-serif);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+.title {
+  width: 100%;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--color-scheme-1-text, #000000);
+}
+
+.categories {
+  width: 100%;
+}
+
+.categorySelect {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-scheme-1-text, #000000);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-scheme-1-text, #000000);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.categoryButtons {
+  display: none;
+}
+/* #endregion */
+/* #region TABLET */
+@media (min-width: 768px) {
+  .section {
+    padding: 32px 32px 64px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .categorySelect {
+    display: none;
+  }
+
+  .categoryButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .categoryButton {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--color-scheme-1-text, #000000);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .categoryButton[aria-pressed='true'] {
+    background-color: var(--color-scheme-1-foreground, #f2f2f2);
+  }
+
+  .categoryButton:not([aria-pressed='true']):hover {
+    background-color: var(--color-scheme-1-foreground, #f2f2f2);
+  }
+
+  .categoryButton:focus-visible {
+    outline: 2px solid var(--color-electric-violet, #a000ff);
+    outline-offset: 2px;
+  }
+}
+/* #endregion */
+/* #region DESKTOP */
+@media (min-width: 1440px) {
+  .section {
+    padding: 48px 64px 72px;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .categoryButtons {
+    max-width: 802px;
+    margin: 0 auto;
+  }
+
+  .categoryButton {
+    font-size: 18px;
+  }
+}
+/* #endregion */
