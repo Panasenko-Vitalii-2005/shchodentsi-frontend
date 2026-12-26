@@ -26,4 +26,20 @@ export interface Article {
     | string;
   ownerId?: ArticleAuthor | string;
   author?: ArticleAuthor;
+  owner?: ArticleAuthor | null;
+  savesCount?: number;
+}
+
+export interface ArticlesPageData {
+  page: number;
+  perPage: number;
+  totalArticles: number;
+  totalPages: number;
+  articles: Article[];
+}
+
+export interface ArticlesResponse {
+  status: number;
+  message: string;
+  data: ArticlesPageData;
 }
