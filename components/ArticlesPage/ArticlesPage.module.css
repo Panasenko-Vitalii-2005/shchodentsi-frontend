@@ -1,28 +1,29 @@
-/* #region Mobile */
+/* #region MOBILE */
 .section {
   padding: 32px 20px 64px;
-  background-color: var(--color-scheme-2-background, #fbf5ff);
-  font-family: var(--font-family, 'Inter', sans-serif);
+  background-color: var(--color-page-tinted, #fbf5ff);
+  font-family: var(--font-family-primary, 'Inter', sans-serif);
 }
 
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-24, 24px);
   width: 100%;
-  max-width: 1312px;
+  max-width: var(--container-max-width, 1312px);
   margin: 0 auto;
 }
 
 .title {
   width: 100%;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.1;
+  margin: 0;
+  font-size: var(--font-size-page-title-mobile, 32px);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-page-title, 1.1);
   letter-spacing: -0.01em;
   text-align: center;
-  color: var(--color-scheme-1-text, #000000);
+  color: var(--color-text-primary, #000);
 }
 
 .categories {
@@ -34,20 +35,49 @@
   width: 100%;
   min-height: 48px;
   padding: 6px 12px;
-  border: 1px solid var(--color-scheme-1-text, #000000);
-  border-radius: 8px;
+  border: 1px solid var(--color-text-primary, #000);
+  border-radius: var(--radius-sm, 8px);
   background-color: transparent;
-  color: var(--color-scheme-1-text, #000000);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
+  color: var(--color-text-primary, #000);
+  font-family: inherit;
+  font-size: var(--font-size-body, 16px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-body, 1.5);
   cursor: pointer;
+}
+
+.categorySelect:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #9a00ff);
+  outline-offset: 2px;
 }
 
 .categoryButtons {
   display: none;
 }
+
+.container > [role='status'] {
+  width: 100%;
+  margin: 0;
+  color: var(--color-text-secondary, #666);
+  font-size: var(--font-size-small, 14px);
+  line-height: var(--line-height-body, 1.5);
+  text-align: center;
+}
+
+.container > [role='alert'] {
+  width: 100%;
+  margin: 0;
+  color: var(--color-error, #b00101);
+  font-size: var(--font-size-small, 14px);
+  line-height: var(--line-height-body, 1.5);
+  text-align: center;
+}
+
+.articlesList {
+  width: 100%;
+}
 /* #endregion */
+
 /* #region TABLET */
 @media (min-width: 768px) {
   .section {
@@ -55,11 +85,11 @@
   }
 
   .container {
-    gap: 40px;
+    gap: var(--space-40, 40px);
   }
 
   .title {
-    font-size: 48px;
+    font-size: var(--font-size-page-title-tablet, 48px);
   }
 
   .categorySelect {
@@ -76,28 +106,32 @@
   .categoryButton {
     padding: 6px 12px;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: var(--radius-sm, 8px);
     background-color: transparent;
-    color: var(--color-scheme-1-text, #000000);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
+    color: var(--color-text-primary, #000);
+    font-family: inherit;
+    font-size: var(--font-size-body, 16px);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-body, 1.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
   }
 
   .categoryButton[aria-pressed='true'] {
-    background-color: var(--color-scheme-1-foreground, #f2f2f2);
+    background-color: var(--color-action-secondary, #f2f2f2);
   }
 
   .categoryButton:not([aria-pressed='true']):hover {
-    background-color: var(--color-scheme-1-foreground, #f2f2f2);
+    background-color: var(--color-action-secondary, #f2f2f2);
   }
 
   .categoryButton:focus-visible {
-    outline: 2px solid var(--color-electric-violet, #a000ff);
+    outline: 2px solid var(--color-focus-ring, #9a00ff);
     outline-offset: 2px;
   }
 }
 /* #endregion */
+
 /* #region DESKTOP */
 @media (min-width: 1440px) {
   .section {
@@ -105,7 +139,7 @@
   }
 
   .title {
-    font-size: 56px;
+    font-size: var(--font-size-page-title-desktop, 56px);
   }
 
   .categoryButtons {
@@ -114,7 +148,7 @@
   }
 
   .categoryButton {
-    font-size: 18px;
+    font-size: var(--font-size-body-large, 18px);
   }
 }
 /* #endregion */
