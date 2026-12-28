@@ -33,6 +33,7 @@ export default function ArticleDetails({ article }: ArticleDetailsProps) {
   const isSaved = Boolean(user?.savedArticles?.includes(article._id));
 
   const authorName =
+    article.owner?.name ||
     article.author?.name ||
     (typeof article.ownerId === 'object' ? article.ownerId?.name : '') ||
     'Автор Щоденців';
