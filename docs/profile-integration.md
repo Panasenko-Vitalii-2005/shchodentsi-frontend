@@ -104,7 +104,7 @@ The team allowed ProfilePage's owner to choose the integration contract. Use:
 - Reuse `Article` from `types/article.ts`, now available in the updated `dev`.
   Do not define another article model in the profile branch.
 
-The updated `dev` at `cc5a33b` includes HabbitsArticles and ArticlesCard. The
+The updated `dev` at `0f5af00` includes HabbitsArticles and ArticlesCard. The
 list props match the contract above. Pass `articles` explicitly to select the
 presentational list: omitting it selects the public feed, which makes its own
 requests. AuthorInfo is still absent. This change provides slots for the shared
@@ -131,6 +131,8 @@ const populatedTab: ProfileArticlesState = {
 - API requests, response mapping, stale-response handling and pagination belong
   to Evelina's container.
 - Connect that container in `app/(private)/profile/page.tsx`.
+- API integration is tracked separately in [PR #20](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/20)
+  and follows the UI merge. ProfilePage's props are unchanged for that container.
 - ProfilePage's tab styles and surrounding spacing have been matched to the
   supplied PNG exports at 375, 768 and 1440 px. See [the layout reference](profile-layout.md)
   for dimensions and the remaining shared-component measurements.
@@ -140,7 +142,7 @@ const populatedTab: ProfileArticlesState = {
 
 ## Shared UI and dev baseline
 
-The feature branch includes `dev` at `cc5a33b`. The shared list's 1/2/3-column
+The feature branch includes `dev` at `0f5af00`. The shared list's 1/2/3-column
 grid, 24 px gaps and 40 px pagination gap are reused unchanged.
 
 ArticlesCard now matches the exported square images, 24 px body padding,
@@ -152,3 +154,13 @@ and stays centered at its content width on tablet and desktop.
 These are shared UI styles and also apply where ArticlesCard and Pagination
 are used outside ProfilePage. Article requests, bookmark handlers, authentication
 state, hooks and API routes are unchanged from this dev baseline.
+
+Inter is registered once in `app/globals.css`, imported by the root layout.
+The body and global `--font-family` variable provide it throughout the app;
+ProfilePage inherits the font instead of registering it in its CSS module.
+
+Before merging, coordinate the shared changes with ArticlesCard author
+[HannaYastremska](https://github.com/HannaYastremska) and Pagination author
+[chaplyhinviacheslav-sys](https://github.com/chaplyhinviacheslav-sys).
+Their approval is still pending. Decide with them whether these dimensions
+should apply to all consumers or use a profile-specific presentation variant.

@@ -25,9 +25,11 @@ Both labels stay black. These colors match the exported pixels and retain the
 project's CSS variable overrides. Focus, keyboard selection and the controlled
 and uncontrolled props remain supported.
 
-The selected label uses weight 500; the other label uses 400. ProfilePage now
-loads a local copy of [Inter](https://rsms.me/inter/) rather than depending on
-the visitor having the font installed. Its license is included in
+The selected label uses weight 500; the other label uses 400. The application
+loads a local copy of [Inter](https://rsms.me/inter/) once in `app/globals.css`,
+imported by the root layout. The global `--font-family` variable and body styles
+apply it to every page, shared component and inherited form control. ProfilePage
+inherits the global font and contains no font registration. Its license is included in
 `public/fonts/Inter-LICENSE.txt`. Inter follows the existing component's font
 declaration; the PNG exports cannot establish the exact Figma font family or
 version. Optical sizing is disabled to keep the UI text metrics consistent.
@@ -38,11 +40,16 @@ section gutter or top margin inside either slot.
 
 ## Shared components
 
-The feature branch includes updated `dev` (`cc5a33b`) with HabbitsArticles and
+The feature branch includes updated `dev` (`0f5af00`) with HabbitsArticles and
 ArticlesCard. Their list contract is reused, and ArticlesCard/Pagination styles
 have been corrected against the exports. AuthorInfo is still absent. This change
 does not add substitute components, sample data or requests to the production
 profile route.
+
+Shared ArticlesCard and Pagination changes still require their authors' review
+before merge. The dimensions below describe the proposed implementation, not
+an approval from those owners. They affect the public article lists, Popular
+and author-list pagination as well as the profile.
 
 - **AuthorInfo:** approximately 200 px circular avatar. On mobile, center the
   avatar above the text with a 24 px gap; on tablet and desktop, place text to its
@@ -84,3 +91,7 @@ Also check all six cards, square image bounds, body heights, action dimensions
 and alignment, load-more width/placement, and a 320 px stress case with long
 unbroken titles. Verify the existing bookmark sign-in modal and pagination's
 loading and exhausted states without making network requests.
+
+The central font was also checked at all three reference widths with Header,
+Footer, a heading, input and button rendered without ProfilePage. One font face
+was loaded, and all those elements inherited Inter from the global stylesheet.

@@ -1,5 +1,14 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
+  --font-family: 'Inter', sans-serif;
 }
 
 html {
@@ -11,6 +20,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: var(--font-family);
+  font-optical-sizing: none;
 }
 
 main {

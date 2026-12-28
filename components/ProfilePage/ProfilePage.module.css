@@ -1,18 +1,8 @@
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/InterVariable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 .page {
   min-height: 60vh;
   padding: 32px 20px 64px;
   background-color: var(--color-scheme-2-background, #fbf5ff);
   color: var(--color-scheme-1-text, #000);
-  font-family: var(--font-family, 'Inter', sans-serif);
-  font-optical-sizing: none;
 }
 
 .container {
