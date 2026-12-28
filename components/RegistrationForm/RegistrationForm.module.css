@@ -109,7 +109,7 @@
   width: 16px;
   height: 16px;
   border: 2px solid var(--opacity-white-40, rgba(255, 255, 255, 0.4));
-  border-top-color: var(--color-white, #fff);
+  border-top-color: var(--palette-white);
   border-radius: var(--radius-circle);
   animation: spin 0.7s linear infinite;
 }
@@ -140,40 +140,6 @@
   color: var(--palette-violet);
 }
 
-.toast {
-  position: fixed;
-  top: var(--space-20);
-  right: var(--space-20);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-12);
-  max-width: 360px;
-  padding: var(--space-12) var(--space-16);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-error);
-  color: var(--palette-white);
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-notice);
-  box-shadow: 0 8px 24px var(--opacity-neutral-darkest-20, rgba(0, 0, 0, 0.2));
-}
-
-.toastText {
-  word-break: break-word;
-}
-
-.toastClose {
-  flex-shrink: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-
 @media (min-width: 1440px) {
   .label {
     font-size: var(--font-size-body-large);
@@ -190,14 +156,5 @@
 
   .loginHint {
     font-size: var(--font-size-body-large);
-  }
-}
-
-@media (max-width: 767px) {
-  .toast {
-    top: var(--space-16);
-    right: var(--space-16);
-    left: var(--space-16);
-    max-width: none;
   }
 }

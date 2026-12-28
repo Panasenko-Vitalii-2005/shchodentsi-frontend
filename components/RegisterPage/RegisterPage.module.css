@@ -2,49 +2,13 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 0 var(--space-20);
   background-color: var(--color-page);
   color: var(--color-text-primary);
   font-family: var(--font-family-primary);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: 1312px;
-  height: 72px;
-  margin: 0 auto;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7.27px;
-  color: var(--color-scheme-1-text, #000);
-  transition: color 150ms ease;
-}
-
-.logo:hover,
-.logo:focus-visible {
-  outline: none;
-  color: var(--color-electric-violet, #9a00ff);
-}
-
-.logoIcon {
-  width: 15.19px;
-  height: 18px;
-  margin-left: 4.85px;
-  flex-shrink: 0;
-  fill: currentColor;
-}
-
-.logoText {
-  font-family: var(--second-family, 'Sora', sans-serif);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+.headerWrap header {
+  background-color: var(--color-page);
 }
 
 .main {
@@ -53,9 +17,9 @@
   align-items: flex-start;
   justify-content: center;
   width: 100%;
-  max-width: var(--container-max-width);
+  max-width: 1440px;
   margin: 0 auto;
-  padding: var(--space-64) 0;
+  padding: var(--space-64) var(--space-20);
 }
 
 .container {
@@ -65,11 +29,6 @@
 
 .title {
   margin-bottom: var(--space-24);
-  font-size: var(--font-size-auth-title-mobile);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-heading);
-  letter-spacing: -0.01em;
-  text-align: center;
 }
 
 .subtitle {
@@ -80,47 +39,43 @@
   text-align: center;
 }
 
-.footer {
+.footerWrap footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  max-width: 1312px;
-  height: 72px;
-  margin: 0 auto;
-  text-align: center;
+  min-height: 72px;
+  padding: 0 var(--space-16);
+  background-color: var(--color-page);
 }
 
-.copyright {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
+.footerWrap p {
+  margin: 0;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  text-align: center;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
-  .page {
-    padding: 0 var(--space-32);
+  .main {
+    padding: var(--space-64) var(--space-32);
   }
 
-  .title {
-    font-size: var(--font-size-auth-title-tablet);
+  .footerWrap footer {
+    padding: 0 var(--space-32);
   }
 }
 
 @media (min-width: 1440px) {
-  .page {
-    padding: 0 var(--space-64);
-  }
-
-  .title {
-    font-size: var(--font-size-auth-title-desktop);
+  .main {
+    padding: var(--space-64);
   }
 
   .subtitle {
     font-size: var(--font-size-lead);
   }
 
-  .copyright {
-    font-size: 16px;
+  .footerWrap footer {
+    padding: 0 var(--space-64);
   }
 }
