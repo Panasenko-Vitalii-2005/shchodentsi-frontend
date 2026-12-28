@@ -2,49 +2,13 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 0 20px;
   background-color: var(--color-scheme-1-background, #fff);
   color: var(--color-scheme-1-text, #000);
   font-family: var(--font-family, 'Inter', sans-serif);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: 1312px;
-  height: 72px;
-  margin: 0 auto;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7.27px;
-  color: var(--color-scheme-1-text, #000);
-  transition: color 150ms ease;
-}
-
-.logo:hover,
-.logo:focus-visible {
-  outline: none;
-  color: var(--color-electric-violet, #9a00ff);
-}
-
-.logoIcon {
-  width: 15.19px;
-  height: 18px;
-  margin-left: 4.85px;
-  flex-shrink: 0;
-  fill: currentColor;
-}
-
-.logoText {
-  font-family: var(--second-family, 'Sora', sans-serif);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+.headerWrap header {
+  background-color: var(--color-scheme-1-background, #fff);
 }
 
 .main {
@@ -53,9 +17,9 @@
   align-items: flex-start;
   justify-content: center;
   width: 100%;
-  max-width: 1312px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 64px 0;
+  padding: 64px 20px;
 }
 
 .container {
@@ -75,39 +39,43 @@
   text-align: center;
 }
 
-.footer {
+.footerWrap footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  max-width: 1312px;
-  height: 72px;
-  margin: 0 auto;
-  text-align: center;
+  min-height: 72px;
+  padding: 0 16px;
+  background-color: var(--color-scheme-1-background, #fff);
 }
 
-.copyright {
-  font-size: 12px;
+.footerWrap p {
+  margin: 0;
   font-weight: 400;
   line-height: 1.5;
+  text-align: center;
+  color: var(--color-scheme-1-text, #000);
 }
 
 @media (min-width: 768px) {
-  .page {
+  .main {
+    padding: 64px 32px;
+  }
+
+  .footerWrap footer {
     padding: 0 32px;
   }
 }
 
 @media (min-width: 1440px) {
-  .page {
-    padding: 0 64px;
+  .main {
+    padding: 64px 64px;
   }
 
   .subtitle {
     font-size: 20px;
   }
 
-  .copyright {
-    font-size: 16px;
+  .footerWrap footer {
+    padding: 0 64px;
   }
 }
