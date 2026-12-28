@@ -1,0 +1,112 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--opacity-neutral-darkest-50);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 48px 24px 32px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+  color: var(--color-neutral-darkest);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .modal {
+    padding: 56px 40px 40px;
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-neutral-darkest);
+  transition: background-color 0.2s ease;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background-color: var(--opacity-neutral-darkest-10);
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.text {
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--opacity-neutral-darkest-60);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.loginLink,
+.registerLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.loginLink {
+  border: 1px solid var(--color-electric-violet);
+  background-color: var(--color-white);
+  color: var(--color-electric-violet);
+}
+
+.loginLink:hover,
+.loginLink:focus-visible {
+  background-color: var(--color-electric-violet-lightest);
+}
+
+.registerLink {
+  border: 1px solid var(--color-electric-violet);
+  background-color: var(--color-electric-violet);
+  color: var(--color-white);
+}
+
+.registerLink:hover,
+.registerLink:focus-visible {
+  border-color: var(--color-electric-violet-light);
+  background-color: var(--color-electric-violet-light);
+}

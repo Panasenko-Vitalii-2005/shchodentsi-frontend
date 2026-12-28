@@ -18,6 +18,12 @@
   display: inline-flex;
   align-items: center;
   color: #000000;
+  transition: color 150ms ease;
+}
+
+.logo:hover,
+.logo:focus-visible {
+  color: #9a00ff;
 }
 
 .logoIcon {

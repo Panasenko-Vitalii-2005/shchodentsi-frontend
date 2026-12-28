@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
+import { Toaster } from 'react-hot-toast';
 import AuthProvider from '@/components/AuthProvider/AuthProvider';
 
 interface ProvidersProps {
@@ -14,6 +15,7 @@ export default function Providers({ children }: ProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>{children}</AuthProvider>
+      <Toaster position="top-right" />
     </QueryClientProvider>
   );
 }

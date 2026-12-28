@@ -28,6 +28,7 @@ export default function ConfirmModal({
   error,
 }: ConfirmModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -35,6 +36,7 @@ export default function ConfirmModal({
     const dialog = dialogRef.current;
     if (!isOpen || !dialog) return;
     dialog.showModal();
+    cancelRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
@@ -88,7 +90,7 @@ export default function ConfirmModal({
         </p>
       )}
       <div className={styles.actions}>
-        <button className={styles.cancel} onClick={onCancel} disabled={isPending} autoFocus>
+        <button ref={cancelRef} className={styles.cancel} onClick={onCancel} disabled={isPending}>
           {cancelButtonText}
         </button>
         <button className={styles.confirm} onClick={onConfirm} disabled={isPending}>

@@ -1,6 +1,5 @@
-import { NextRequest } from 'next/server';
-import { authProxy } from '@/lib/server/authProxy';
+import { proxyRequest } from '@/lib/api/proxy';
 
-export async function POST(request: NextRequest) {
-  return authProxy(request, 'logout');
+export async function POST(request: Request) {
+  return proxyRequest(request, '/api/auth/logout');
 }

@@ -12,12 +12,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Login/register pages can also update the store directly before navigating.
-    void restoreSession();
+    void restoreSession({ force: true });
   }, [pathname, restoreSession]);
 
   useEffect(() => {
     const checkSession = () => {
-      if (document.visibilityState === 'visible') void restoreSession();
+      if (document.visibilityState === 'visible') void restoreSession({ force: true });
     };
     window.addEventListener('focus', checkSession);
     return () => window.removeEventListener('focus', checkSession);

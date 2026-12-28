@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import axios from 'axios';
 import { useQueryClient } from '@tanstack/react-query';
 import ConfirmModal from '@/components/ConfirmModal/ConfirmModal';
-import { logoutUser } from '@/lib/api/session';
 import { navigateAfterLogout } from '@/lib/navigation';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -26,14 +26,18 @@ export default function LogoutButton({
     setIsPending(true);
     setError(null);
     try {
-      await logoutUser();
+      await useAuthStore.getState().logout();
+      if (useAuthStore.getState().isAuthenticated) return;
       await queryClient.cancelQueries();
       queryClient.clear();
-      useAuthStore.getState().clearSession();
       setIsOpen(false);
-      navigateAfterLogout();
+      if (!useAuthStore.getState().isAuthenticated) navigateAfterLogout();
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Не вдалося вийти. Спробуйте ще раз.');
+      if (axios.isCancel(error)) {
+        setIsOpen(false);
+      } else {
+        setError('Не вдалося вийти. Спробуйте ще раз.');
+      }
     } finally {
       submitting.current = false;
       setIsPending(false);

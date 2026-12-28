@@ -1,0 +1,252 @@
+.section {
+  padding: 32px 20px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 48px 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 64px;
+  }
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .headerBlock {
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .headerBlock {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 1440px) {
+  .headerInfo {
+    flex: 1;
+    max-width: 637px;
+    gap: 24px;
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-neutral-darkest, #000);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: 56px;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-neutral-darkest, #000);
+}
+
+@media (min-width: 1440px) {
+  .meta {
+    font-size: 18px;
+  }
+}
+
+.metaLabel {
+  font-weight: 700;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--color-neutral-lightest, #f2f2f2);
+}
+
+@media (min-width: 1440px) {
+  .imageWrapper {
+    flex: 1;
+    max-width: 640px;
+  }
+}
+
+.image {
+  object-fit: cover;
+}
+
+.contentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 1440px) {
+  .contentGrid {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+.articleText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-neutral-darkest, #000);
+}
+
+@media (min-width: 1440px) {
+  .articleText {
+    flex: 1;
+    max-width: 865px;
+    font-size: 18px;
+  }
+}
+
+.saveCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: var(--color-electric-violet-lighter, #f1deff);
+}
+
+@media (min-width: 768px) {
+  .saveCard {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .saveCard {
+    width: 418px;
+    flex-shrink: 0;
+  }
+}
+
+.saveTitle {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-neutral-darkest, #000);
+}
+
+@media (min-width: 1440px) {
+  .saveTitle {
+    font-size: 26px;
+  }
+}
+
+.saveDescription {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-neutral-darkest, #000);
+}
+
+@media (min-width: 1440px) {
+  .saveDescription {
+    font-size: 18px;
+  }
+}
+
+.saveButton {
+  width: 100%;
+  padding: 12px 24px;
+  border: 1px solid var(--color-electric-violet, #9a00ff);
+  border-radius: 8px;
+  background-color: var(--color-electric-violet, #9a00ff);
+  color: var(--color-white, #fff);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+@media (min-width: 1440px) {
+  .saveButton {
+    font-size: 18px;
+  }
+}
+
+.saveButton:hover:not(:disabled),
+.saveButton:focus-visible:not(:disabled) {
+  border-color: var(--color-electric-violet-light, #b84cff);
+  background-color: var(--color-electric-violet-light, #b84cff);
+}
+
+.saveButton:active:not(:disabled) {
+  border-color: var(--color-electric-violet-darker, #3d0066);
+  background-color: var(--color-electric-violet-darker, #3d0066);
+}
+
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.savedButton {
+  border-color: var(--color-electric-violet, #9a00ff);
+  background-color: var(--color-white, #fff);
+  color: var(--color-electric-violet, #9a00ff);
+}
+
+.savedButton:hover:not(:disabled),
+.savedButton:focus-visible:not(:disabled) {
+  background-color: var(--color-electric-violet-lightest, #fbf5ff);
+}
+
+.errorBanner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--color-white, #fff);
+  color: var(--color-red, #b00101);
+  font-size: 14px;
+}

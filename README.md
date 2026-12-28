@@ -75,12 +75,13 @@ without storing credentials or a persisted authentication flag in localStorage.
 Private page content waits for this check; service failures show a retry action
 instead of signing the user out. Header controls reflect the actual session.
 
-Logout requires confirmation, calls the backend, clears authentication cookies,
-the user state and React Query cache, and redirects to the home page. A failed
-logout keeps the user signed in and offers another attempt.
+Logout requires confirmation and uses the shared store action. The existing
+proxies forward backend cookie changes; refresh is performed once in the store,
+not repeated by another server proxy. Successful logout clears the user and
+React Query cache and opens the home page. A service failure offers retry.
 
 See [session integration](docs/auth-session.md) for the API contract and the
-integration points for login/register forms. Other pages remain placeholders.
+integration points for the current login/register forms and shared AuthUser type.
 
 ## Deployment
 

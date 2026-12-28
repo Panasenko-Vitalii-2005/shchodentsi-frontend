@@ -1,0 +1,116 @@
+.section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    background-color: #fbf5ff;
+}
+
+.container {
+    width: 100%;
+    max-width: 375px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #000000;
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.description {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #000000;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+}
+
+.itemTitle {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: #000000;
+}
+
+.itemDescription {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #000000;
+}
+
+@media only screen and (min-width: 768px) {
+    .container {
+        max-width: 768px;
+        padding: 0 32px;
+        gap: 24px;
+    }
+
+    .title {
+        font-size: 40px;
+    }
+
+    .list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media only screen and (min-width: 1440px) {
+    .section {
+        padding-top: 112px;
+        padding-bottom: 112px;
+    }
+
+    .container {
+        max-width: 1440px;
+        padding: 0 64px;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+    }
+
+    .title {
+        width: 640px;
+        flex-shrink: 0;
+        font-size: 48px;
+    }
+
+    .rightColumn {
+        width: 640px;
+        gap: 40px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+}

@@ -17,7 +17,7 @@ export default function AuthControls({
   const { user, status, error, restoreSession } = useAuthStore();
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
 
-  if (status === 'checking') return <p role="status">Перевіряємо вхід…</p>;
+  if (status === 'idle' || status === 'loading') return <p role="status">Перевіряємо вхід…</p>;
   if (status === 'error')
     return (
       <div className={styles.error}>

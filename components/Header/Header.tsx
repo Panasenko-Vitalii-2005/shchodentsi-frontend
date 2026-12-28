@@ -12,7 +12,7 @@ interface HeaderProps {
 
 export default function Header({ variant = 'default' }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isAuthenticated = useAuthStore((state) => state.status === 'authenticated');
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);

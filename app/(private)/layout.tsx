@@ -1,13 +1,13 @@
 import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
-import RequireAuth from '@/components/RequireAuth/RequireAuth';
+import AuthGuard from '@/components/AuthGuard/AuthGuard';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <AuthGuard>
       <Header />
-      <RequireAuth>{children}</RequireAuth>
+      {children}
       <Footer />
-    </>
+    </AuthGuard>
   );
 }
