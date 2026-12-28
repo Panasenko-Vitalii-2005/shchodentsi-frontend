@@ -1,7 +1,10 @@
-export default function ProfilePage() {
-  return (
-    <main>
-      <h1>Profile</h1>
-    </main>
-  );
+import type { Metadata } from 'next';
+import ProfileContainer from '@/components/ProfilePage/ProfileContainer';
+
+export const metadata: Metadata = {
+  title: 'Мій профіль',
+};
+
+export default function ProfileRoute() {
+  return <ProfileContainer />;
 }
