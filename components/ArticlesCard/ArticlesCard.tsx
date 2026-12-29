@@ -136,7 +136,20 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
           <div className={styles.dateAndRate}>
             <span>{formatDate(article.date || article.createdAt)}</span>
             <span>•</span>
-            <span>{rating} 🔖</span>
+            <span className={styles.rating} aria-label={`Кількість збережень: ${rating}`}>
+              {rating}
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
           </div>
         </div>
 
