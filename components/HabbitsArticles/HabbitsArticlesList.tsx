@@ -11,6 +11,7 @@ export interface HabbitsArticlesListProps {
   isLoading: boolean;
   hasMore: boolean;
   onLoadMore: () => void;
+  fullWidthButton?: boolean;
 }
 
 export default function HabbitsArticlesList({
@@ -18,6 +19,7 @@ export default function HabbitsArticlesList({
   isLoading,
   hasMore,
   onLoadMore,
+  fullWidthButton = false,
 }: HabbitsArticlesListProps) {
   const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
   const previous = useRef({ length: 0, firstId: '' });
@@ -49,7 +51,12 @@ export default function HabbitsArticlesList({
         ))}
       </ul>
 
-      <Pagination onLoadMore={onLoadMore} isLoading={isLoading} hasMore={hasMore} />
+      <Pagination
+        onLoadMore={onLoadMore}
+        isLoading={isLoading}
+        hasMore={hasMore}
+        fullWidth={fullWidthButton}
+      />
     </div>
   );
 }
