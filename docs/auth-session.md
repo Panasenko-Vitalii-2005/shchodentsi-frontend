@@ -103,5 +103,6 @@ Before merge, verify the deployed frontend with a disposable development account
 7. Check service failures separately: they should offer retry without claiming
    successful logout or silently clearing a known identity.
 
-The backend verification above remains a separate final team check; results from
-an earlier implementation of this PR are not proof for the updated architecture.
+The team lead confirmed successful real-backend/database verification of this
+implementation in the [PR #5 review](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/5#issuecomment-8171139384).
+Repeat the integration checklist when the authentication flow or backend changes.

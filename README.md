@@ -18,6 +18,21 @@
 - ESLint
 - Prettier
 
+## Requirements
+
+Use a Node.js version matching `^22.22.2 || ^24.15.0 || >=26.0.0`:
+
+| Node.js release line | Minimum version |
+| -------------------- | --------------- |
+| 22.x                 | 22.22.2         |
+| 24.x                 | 24.15.0         |
+| 26 or later          | 26.0.0          |
+
+These requirements match the locked test dependencies `jsdom@31.3.0` and
+`w3c-xmlserializer@6.0.0`. Node.js 22.20.0 is not supported and reports
+`EBADENGINE` during installation. Check `node --version` and update Node.js
+before running `npm ci`; Node.js 23.x and 25.x are outside the supported range.
+
 ## Getting Started
 
 Install dependencies:

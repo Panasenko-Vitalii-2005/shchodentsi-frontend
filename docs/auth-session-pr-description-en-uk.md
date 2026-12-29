@@ -32,7 +32,13 @@ expired-access and refresh-only restoration, service retry, mobile dialog focus
 and native Escape, logout retry, cookie deletion, private redirect and refresh
 before desktop logout. No uncaught browser errors or test sessions remained.
 
-The deployed backend/database flow remains the final team integration check.
+Runtime requirements are declared in package.json, synchronized in the lockfile
+and documented in README: `^22.22.2 || ^24.15.0 || >=26.0.0`, matching the locked
+jsdom and w3c-xmlserializer engines. All 45 tests and the production build also
+pass on the minimum Node.js 22.22.2. Node.js 22.20.0 requires an upgrade.
+
+The team lead confirmed successful real-backend/database validation in the
+[latest review](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/5#issuecomment-8171139384).
 Cookie rotation/deletion is performed by the backend and forwarded by the shared
 proxy; this PR does not introduce another auth or refresh infrastructure.
 
@@ -70,6 +76,12 @@ cookie, повторна перевірка після помилки, фоку�
 повторна спроба виходу, видалення cookies, переадресація гостя та refresh перед
 виходом на десктопі. Не залишилося неперехоплених помилок браузера чи тестових сесій.
 
-Фінальна перевірка з розгорнутим бекендом і базою даних залишається командним
-етапом інтеграції. Cookies оновлює й видаляє бекенд, а спільний проксі передає ці
+Вимоги Node.js зафіксовано в package.json, lockfile та README:
+`^22.22.2 || ^24.15.0 || >=26.0.0`, відповідно до engines зафіксованих jsdom і
+w3c-xmlserializer. Усі 45 тестів і production-збірка також проходять на мінімальній
+Node.js 22.22.2. Для Node.js 22.20.0 потрібне оновлення.
+
+Тімлід підтвердив успішну перевірку з реальним бекендом і БД в
+[останньому рев’ю](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/5#issuecomment-8171139384).
+Cookies оновлює й видаляє бекенд, а спільний проксі передає ці
 заголовки; цей PR не створює іншої інфраструктури авторизації або refresh.
