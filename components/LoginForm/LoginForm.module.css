@@ -1,29 +1,29 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-24);
   width: 100%;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .label {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
 .input {
   width: 100%;
   height: 40px;
-  padding: 8px;
+  padding: var(--space-8);
   border: 1px solid #d9d9d9;
-  border-radius: 8px;
-  background-color: #ffffff;
-  font-size: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--palette-white);
+  font-size: var(--font-size-body);
 }
 
 .input:focus {
@@ -34,12 +34,12 @@
 .submit {
   width: 100%;
   height: 44px;
-  padding: 6px 12px;
+  padding: 6px var(--space-12);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background-color: var(--color-electric-violet, #a000ff);
-  color: #ffffff;
-  font-size: 16px;
+  color: var(--color-text-on-action-primary);
+  font-size: var(--font-size-body);
   cursor: pointer;
 }
 
@@ -48,13 +48,13 @@
 }
 
 .submit:disabled {
-  opacity: 0.3;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
 .registerText {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   text-align: center;
 }
 
@@ -65,20 +65,20 @@
 @media (min-width: 1440px) {
   .label,
   .registerText {
-    font-size: 18px;
+    font-size: var(--font-size-body-large);
   }
 
   .input {
     height: 43px;
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-body);
   }
 }
 
 .errorMessage {
   color: #c93838;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
   margin: 0;
 }
 
@@ -91,10 +91,10 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  margin-right: 8px;
+  margin-right: var(--space-8);
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   vertical-align: -3px;
   animation: loginSpin 0.7s linear infinite;
 }
