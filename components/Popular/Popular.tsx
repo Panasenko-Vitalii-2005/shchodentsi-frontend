@@ -2,8 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { Article } from '@/types/article';
-import { apiClient } from '@/lib/api/client';
+import { fetchArticles, fetchRecommendedArticles } from '@/lib/api/articles';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 import styles from './Popular.module.css';
 
@@ -15,39 +14,28 @@ interface PopularProps {
   excludeArticleId?: string;
 }
 
-const fetchPopularArticles = async (limit: number): Promise<Article[]> => {
-  const response = await apiClient.get('/articles/recommended', {
-    params: { limit },
-  });
-
-  const payload = response.data;
-
-  if (Array.isArray(payload)) return payload;
-  if (Array.isArray(payload?.data)) return payload.data;
-  if (Array.isArray(payload?.data?.articles)) return payload.data.articles;
-  if (Array.isArray(payload?.articles)) return payload.articles;
-
-  return [];
-};
-
 export default function Popular({
   title = 'Популярні статті',
   showViewAll = true,
   hideThirdOnTablet = false,
-  limit = 4,
+  limit = 3,
   excludeArticleId,
 }: PopularProps) {
-  const {
-    data: articles = [],
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
-    queryKey: ['popular-articles', limit],
-    queryFn: () => fetchPopularArticles(limit),
+  const isRecommendedMode = Boolean(excludeArticleId);
+
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: isRecommendedMode
+      ? ['recommended-articles', excludeArticleId, 1, limit]
+      : ['popular-articles', 1, limit],
+    queryFn: () =>
+      isRecommendedMode && excludeArticleId
+        ? fetchRecommendedArticles(excludeArticleId, 1, limit)
+        : fetchArticles(1, limit, 'all', 'popular'),
   });
 
-  const visibleArticles = articles.filter((item) => item._id !== excludeArticleId).slice(0, 3);
+  const visibleArticles = (data?.articles ?? [])
+    .filter((item) => item._id !== excludeArticleId)
+    .slice(0, 3);
 
   return (
     <section className={styles.section}>
