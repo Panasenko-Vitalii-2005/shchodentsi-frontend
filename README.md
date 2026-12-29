@@ -18,6 +18,21 @@
 - ESLint
 - Prettier
 
+## Requirements
+
+Use a Node.js version matching `^22.22.2 || ^24.15.0 || >=26.0.0`:
+
+| Node.js release line | Minimum version |
+| -------------------- | --------------- |
+| 22.x                 | 22.22.2         |
+| 24.x                 | 24.15.0         |
+| 26 or later          | 26.0.0          |
+
+These requirements match the locked test dependencies `jsdom@31.3.0` and
+`w3c-xmlserializer@6.0.0`. Node.js 22.20.0 is not supported and reports
+`EBADENGINE` during installation. Check `node --version` and update Node.js
+before running `npm ci`; Node.js 23.x and 25.x are outside the supported range.
+
 ## Getting Started
 
 Install dependencies:
@@ -47,6 +62,7 @@ Open http://localhost:3000.
 - `npm run start` — production server
 - `npm run format` — format source files
 - `npm run format:check` — check formatting
+- `npm test` — session proxy, auth state and user interface tests
 
 ## Project Structure
 
@@ -68,8 +84,19 @@ Do not commit `.env` or other files containing secrets.
 
 ## Development Status
 
-Initial project foundation and page placeholders.
-Authentication, route protection, API integration and UI are pending.
+Session restoration and logout are implemented. The app checks `/api/users/me`
+on initial load, navigation and window focus. It restores the user in Zustand
+without storing credentials or a persisted authentication flag in localStorage.
+Private page content waits for this check; service failures show a retry action
+instead of signing the user out. Header controls reflect the actual session.
+
+Logout requires confirmation and uses the shared store action. The existing
+proxies forward backend cookie changes; refresh is performed once in the store,
+not repeated by another server proxy. Successful logout clears the user and
+React Query cache and opens the home page. A service failure offers retry.
+
+See [session integration](docs/auth-session.md) for the API contract and the
+integration points for the current login/register forms and shared AuthUser type.
 
 ## Deployment
 
