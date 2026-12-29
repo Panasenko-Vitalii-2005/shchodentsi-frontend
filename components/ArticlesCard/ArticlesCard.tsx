@@ -5,9 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { useQuery } from '@tanstack/react-query';
 import { Article } from '@/types/article';
 import { useAuthStore } from '@/stores/authStore';
 import { apiClient } from '@/lib/api/client';
+import { fetchCategories } from '@/lib/api/categories';
 import ErrorWhileSavingModal from '@/components/ErrorWhileSavingModal/ErrorWhileSavingModal';
 import styles from './ArticlesCard.module.css';
 
@@ -26,17 +28,42 @@ const formatDate = (rawDate?: string) => {
   });
 };
 
+const isMongoObjectId = (value: string) => /^[a-f\d]{24}$/i.test(value);
+
 export default function ArticlesCard({ article }: ArticlesCardProps) {
   const { user, isAuthenticated, setUser, clearUser } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const { data: categories = [] } = useQuery({
+    queryKey: ['categories'],
+    queryFn: fetchCategories,
+    staleTime: 1000 * 60 * 10,
+  });
+
   const isSaved = Boolean(user?.savedArticles?.includes(article._id));
 
-  const categoryName =
-    typeof article.category === 'object' ? article.category?.name : article.category || 'Історія';
+  const categoryName = (() => {
+    if (typeof article.category === 'object' && article.category !== null) {
+      return article.category.name || 'Історія';
+    }
+
+    if (typeof article.category === 'string') {
+      const matchedCategory = categories.find((cat) => cat._id === article.category);
+      if (matchedCategory) {
+        return matchedCategory.name;
+      }
+
+      if (!isMongoObjectId(article.category) && article.category.trim()) {
+        return article.category;
+      }
+    }
+
+    return 'Історія';
+  })();
 
   const authorName =
+    article.owner?.name ||
     article.author?.name ||
     (typeof article.ownerId === 'object' ? article.ownerId?.name : '') ||
     'Автор Щоденців';
@@ -44,7 +71,7 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
   const imageSrc =
     article.img || article.imageUrl || article.coverUrl || '/images/placeholder-article.jpg';
 
-  const rating = article.rate ?? article.savedCount ?? 0;
+  const rating = article.savesCount ?? 0;
 
   const handleBookmarkClick = async () => {
     if (!isAuthenticated || !user) {
