@@ -49,6 +49,16 @@
   }
 }
 
+.fullWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .fullWidth {
+    width: auto;
+  }
+}
+
 @media (min-width: 1440px) {
   .button {
     font-size: 18px;

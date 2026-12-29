@@ -8,9 +8,14 @@ import styles from './HabbitsArticles.module.css';
 export interface HabbitsArticlesFeedProps {
   categoryId: string;
   perPage: number | null;
+  fullWidthButton?: boolean;
 }
 
-export default function HabbitsArticlesFeed({ categoryId, perPage }: HabbitsArticlesFeedProps) {
+export default function HabbitsArticlesFeed({
+  categoryId,
+  perPage,
+  fullWidthButton,
+}: HabbitsArticlesFeedProps) {
   const list = useArticlesList({
     queryKey: ['articles', categoryId, perPage],
     fetchPage: (page) => fetchArticles(page, perPage as number, categoryId),
@@ -33,5 +38,5 @@ export default function HabbitsArticlesFeed({ categoryId, perPage }: HabbitsArti
     return <p className={styles.status}>Статей поки немає</p>;
   }
 
-  return <HabbitsArticlesList {...list.listProps} />;
+  return <HabbitsArticlesList {...list.listProps} fullWidthButton={fullWidthButton} />;
 }
