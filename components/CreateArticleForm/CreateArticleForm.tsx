@@ -1,36 +1,93 @@
-import { Field, Form, Formik } from 'formik';
+'use client';
+
+import { Field, Form, Formik, FormikHelpers } from 'formik';
 import css from './CreateArticleForm.module.css';
 import { useId } from 'react';
+import { fetchCategories } from '@/lib/api/categories';
+import { useQuery } from '@tanstack/react-query';
+import CategorySelect from '../CategorySelect/CategorySelect';
+
+interface ArticleFormValues {
+  title: string;
+  category: string;
+  article: string;
+}
+
+const initialValues: ArticleFormValues = {
+  title: '',
+  category: '',
+  article: '',
+};
 
 export default function CreateArticleForm() {
   const fieldId = useId();
 
+  const handleSubmit = (values: ArticleFormValues, actions: FormikHelpers<ArticleFormValues>) => {
+    console.log(values);
+    actions.resetForm();
+  };
+
+  const {
+    data: categories = [],
+    isError,
+    isPending,
+    // isLoading,
+  } = useQuery({
+    queryKey: ['categories'],
+    queryFn: fetchCategories,
+  });
+
   return (
-    <Formik initialValues={{}} onSubmit={() => {}}>
-      <Form>
-        <label htmlFor={`${fieldId}-avatar`}>Обкладинка статті</label>
+    <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+      <Form className={css.form}>
+        {/* <label htmlFor={`${fieldId}-avatar`}>Обкладинка статті</label>
 
         <Field type="file" name="avatar" id={`${fieldId}-avatar`} />
 
-        <button type="button">Завантажити фото</button>
+        <button type="button">Завантажити фото</button> */}
 
-        <label htmlFor={`${fieldId}-title`}>Заголовок</label>
+        <label htmlFor={`${fieldId}-title`} className={css.label}>
+          Заголовок
+        </label>
 
-        <Field type="text" name="title" id={`${fieldId}-title`} />
+        <Field
+          type="text"
+          name="title"
+          id={`${fieldId}-title`}
+          placeholder="Введіть заголовок історії"
+          className={css.input}
+        />
 
-        <label htmlFor={`${fieldId}-category`}>Категорія</label>
+        <label htmlFor={`${fieldId}-category`} className={css.label}>
+          Категорія
+        </label>
 
-        <Field as="select" id={`${fieldId}-category`}>
-          {}
-        </Field>
+        <CategorySelect
+          id={`${fieldId}-category`}
+          categories={categories}
+          disabled={isPending || isError}
+        />
 
-        <label htmlFor={`${fieldId}-comment`}>Текст статті</label>
+        <label htmlFor={`${fieldId}-article`} className={css.label}>
+          Текст статті
+        </label>
 
-        <Field as="textarea" id={`${fieldId}-comment`} rows={5} />
+        <Field
+          as="textarea"
+          id={`${fieldId}-article`}
+          name="article"
+          rows={5}
+          placeholder="Ваша стаття тут"
+          className={css.textarea}
+        />
 
-        <button type="button" />
+        <button type="button" className={css.button}>
+          Відмінити
+        </button>
 
-        <button type="submit" />
+        <button type="submit" className={css.button}>
+          Зберегти
+        </button>
       </Form>
     </Formik>
   );

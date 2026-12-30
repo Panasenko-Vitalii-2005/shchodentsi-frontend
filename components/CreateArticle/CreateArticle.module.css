@@ -2,7 +2,7 @@
   /* width: 100%; */
   width: calc(100% - 32px);
   max-width: 335px;
-  margin: 32px auto;
+  margin: 32px auto 64px;
 }
 
 .title {
@@ -13,6 +13,8 @@
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: #000;
+
+  margin-block: 32px;
 
   /* max-width: 335px;
   margin-top: 32px; */
