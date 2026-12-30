@@ -25,10 +25,6 @@
     /* opacity 250ms ease, */ border-color 250ms ease;
 }
 
-/* select.input {
-  cursor: pointer;
-} */
-
 .textarea {
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 8px;
@@ -118,4 +114,19 @@
 .input:focus-visible,
 .textarea:focus-visible {
   outline: none;
+}
+
+.input:placeholder-shown,
+.textarea:placeholder-shown {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+@media only screen and (min-width: 768px) {
+}
+
+@media only screen and (min-width: 1440px) {
 }

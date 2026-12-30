@@ -6,17 +6,20 @@ import { useId } from 'react';
 import { fetchCategories } from '@/lib/api/categories';
 import { useQuery } from '@tanstack/react-query';
 import CategorySelect from '../CategorySelect/CategorySelect';
+import ImageUpload from '../ArticleImageUpload/ArticleImageUpload';
 
-interface ArticleFormValues {
+export interface ArticleFormValues {
   title: string;
   category: string;
   article: string;
+  img: File | null;
 }
 
 const initialValues: ArticleFormValues = {
   title: '',
   category: '',
   article: '',
+  img: null,
 };
 
 export default function CreateArticleForm() {
@@ -40,11 +43,11 @@ export default function CreateArticleForm() {
   return (
     <Formik initialValues={initialValues} onSubmit={handleSubmit}>
       <Form className={css.form}>
-        {/* <label htmlFor={`${fieldId}-avatar`}>Обкладинка статті</label>
+        <label htmlFor={`${fieldId}-img`} className={css.label}>
+          Обкладинка статті
+        </label>
 
-        <Field type="file" name="avatar" id={`${fieldId}-avatar`} />
-
-        <button type="button">Завантажити фото</button> */}
+        <ImageUpload id={`${fieldId}-img`} />
 
         <label htmlFor={`${fieldId}-title`} className={css.label}>
           Заголовок
