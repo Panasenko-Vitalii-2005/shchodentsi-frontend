@@ -17,6 +17,7 @@
   justify-content: center;
 
   max-width: 168px;
+  height: 32px;
   margin-bottom: 24px;
 
   border: 1px solid rgba(0, 0, 0, 0.15);
@@ -45,4 +46,14 @@
 
 .uploadButton:active {
   background-color: #b84cff;
+}
+
+@media only screen and (min-width: 768px) {
+  .preview {
+    min-width: 704px;
+    height: 468px;
+  }
+}
+
+@media only screen and (min-width: 1440px) {
 }

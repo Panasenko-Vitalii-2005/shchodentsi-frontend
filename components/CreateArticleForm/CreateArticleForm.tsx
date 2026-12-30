@@ -83,14 +83,15 @@ export default function CreateArticleForm() {
           placeholder="Ваша стаття тут"
           className={css.textarea}
         />
+        <div className={css.buttonThumb}>
+          <button type="button" className={css.button}>
+            Відмінити
+          </button>
 
-        <button type="button" className={css.button}>
-          Відмінити
-        </button>
-
-        <button type="submit" className={css.button}>
-          Зберегти
-        </button>
+          <button type="submit" className={css.button}>
+            Зберегти
+          </button>
+        </div>
       </Form>
     </Formik>
   );
