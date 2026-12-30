@@ -43,8 +43,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .viewport {
-  padding: 4px;
+  padding: 4px 8px;
 }
 
 .item {
@@ -150,5 +150,30 @@
   to {
     opacity: 0;
     transform: translateY(-4px) scaleY(0.96);
+  }
+}
+
+@media only screen and (min-width: 768px) {
+}
+
+@media only screen and (min-width: 1440px) {
+  .trigger {
+    max-width: 865px;
+    height: 43px;
+    font-size: 18px;
+  }
+
+  .content {
+    max-height: 765px;
+  }
+
+  .viewport {
+    padding: 4px 8px;
+  }
+
+  .item {
+    min-height: 43px;
+    font-size: 18px;
+    padding: 8px;
   }
 }

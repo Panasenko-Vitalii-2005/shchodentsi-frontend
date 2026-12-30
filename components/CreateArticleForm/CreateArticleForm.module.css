@@ -21,6 +21,11 @@
   height: 40px;
   margin-bottom: 24px;
 
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
+
   transition:
     /* opacity 250ms ease, */ border-color 250ms ease;
 }
@@ -34,6 +39,11 @@
   height: 180px;
   resize: none;
   margin-bottom: 36px;
+
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
 
   transition:
     /* opacity 250ms ease, */ border-color 250ms ease;
@@ -139,4 +149,27 @@
 }
 
 @media only screen and (min-width: 1440px) {
+  .label {
+    font-size: 18px;
+  }
+
+  .input {
+    max-width: 865px;
+    height: 43px;
+    font-size: 18px;
+  }
+
+  .textarea {
+    max-width: 865px;
+    font-size: 18px;
+  }
+
+  .button {
+    font-size: 18px;
+  }
+
+  .input:placeholder-shown,
+  .textarea:placeholder-shown {
+    font-size: 18px;
+  }
 }
