@@ -40,16 +40,15 @@ section gutter or top margin inside either slot.
 
 ## Shared components
 
-The feature branch includes updated `dev` (`0f5af00`) with HabbitsArticles and
-ArticlesCard. Their list contract is reused, and ArticlesCard/Pagination styles
-have been corrected against the exports. AuthorInfo is still absent. This change
+The feature branch includes updated `dev` (`3fc30a4`) with HabbitsArticles and
+ArticlesCard. Their list contract is reused. ArticlesCard changes were approved
+by its author. Pagination files are unchanged from dev in this PR. AuthorInfo is still absent. This change
 does not add substitute components, sample data or requests to the production
 profile route.
 
-Shared ArticlesCard and Pagination changes still require their authors' review
-before merge. The dimensions below describe the proposed implementation, not
-an approval from those owners. They affect the public article lists, Popular
-and author-list pagination as well as the profile.
+ArticlesCard author approval is recorded in [the review](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/17#pullrequestreview-6537681675).
+Pagination's owner requested retaining the shared 48 px height and 8 px radius,
+with a separate full-width option in [PR #22](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/22).
 
 - **AuthorInfo:** approximately 200 px circular avatar. On mobile, center the
   avatar above the text with a 24 px gap; on tablet and desktop, place text to its
@@ -64,8 +63,13 @@ and author-list pagination as well as the profile.
   aligned across a row when titles wrap. Minimum body heights are 290 / 290 /
   308 px, including padding. The metadata-to-actions gap is 24 px. Both actions
   are at least 50 px high, and the bookmark remains a 50 px square.
-- **Pagination:** 40 px above the load-more action. The button fills the content
-  width on mobile and is centered at its content width on tablet and desktop.
+- **Pagination:** 40 px above the load-more action; height 48 px and radius 8 px.
+  The shared default stays at content width (127 px in the mobile design).
+  After PR #22 is merged, pass `fullWidthButton` to HabbitsArticles for saved/own
+  articles and public author profiles: width 335 px at the 375 px reference.
+  From 768 px, both variants use content width. Articles and Authors keep the
+  compact default. Article-card actions above retain their separately approved
+  dimensions; these pagination dimensions do not change those controls.
 - The displayed header and footer are also shared components. Their navigation,
   authenticated controls and typography are outside ProfilePage's slots.
 
@@ -95,3 +99,10 @@ loading and exhausted states without making network requests.
 The central font was also checked at all three reference widths with Header,
 Footer, a heading, input and button rendered without ProfilePage. One font face
 was loaded, and all those elements inherited Inter from the global stylesheet.
+
+After the pagination review, the feature build and an isolated combined build
+with #22 and the one-line #20 integration example both passed. Browser checks
+covered 18 default/full-width list/feed layouts at 375/768/1440 px, saved/own tab
+switching and loading/end states. The compact mobile width measured 127.27 px
+and the full-width variant 335 px; both retained 48 px height and 8 px corners.
+No API requests were made by the isolated fixtures and no other PR branch was edited.

@@ -3,11 +3,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  min-height: 50px;
+  height: 48px;
   padding: 6px 12px;
   border: 1px solid var(--color-electric-violet, #9a00ff);
-  border-radius: 10px;
+  border-radius: 8px;
   background-color: var(--color-electric-violet, #9a00ff);
   color: var(--color-white, #ffffff);
   font-size: 16px;
@@ -47,12 +46,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@media (min-width: 768px) {
-  .button {
-    width: auto;
   }
 }
 

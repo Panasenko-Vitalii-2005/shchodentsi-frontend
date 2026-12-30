@@ -101,10 +101,13 @@ The team allowed ProfilePage's owner to choose the integration contract. Use:
   `onLoadMore: () => void`. The profile handles initial loading, error and empty
   states. When loading another page, keep the list visible and let the shared
   list pass `isLoading`, `hasMore` and `onLoadMore` to Pagination.
+- After [PR #22](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/22)
+  is merged, add `fullWidthButton` for profile lists. The public Articles and
+  Authors pages retain their compact default.
 - Reuse `Article` from `types/article.ts`, now available in the updated `dev`.
   Do not define another article model in the profile branch.
 
-The updated `dev` at `0f5af00` includes HabbitsArticles and ArticlesCard. The
+The updated `dev` at `3fc30a4` includes HabbitsArticles and ArticlesCard. The
 list props match the contract above. Pass `articles` explicitly to select the
 presentational list: omitting it selects the public feed, which makes its own
 requests. AuthorInfo is still absent. This change provides slots for the shared
@@ -121,6 +124,7 @@ const populatedTab: ProfileArticlesState = {
       isLoading={isFetchingNextPage}
       hasMore={hasMore}
       onLoadMore={loadMore}
+      fullWidthButton
     />
   ),
 };
@@ -133,6 +137,11 @@ const populatedTab: ProfileArticlesState = {
 - Connect that container in `app/(private)/profile/page.tsx`.
 - API integration is tracked separately in [PR #20](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/20)
   and follows the UI merge. ProfilePage's props are unchanged for that container.
+- The example above requires PR #22. The actual HabbitsArticles call is in
+  `components/ProfilePage/ProfileContainer.tsx` in PR #20, not in this UI branch.
+  When integrating that container after #22, its ready state should use
+  `<HabbitsArticles {...list.listProps} fullWidthButton />`. Do not clone or
+  rewrite the opaque ReactNode passed to ProfilePage to inject presentation props.
 - ProfilePage's tab styles and surrounding spacing have been matched to the
   supplied PNG exports at 375, 768 and 1440 px. See [the layout reference](profile-layout.md)
   for dimensions and the remaining shared-component measurements.
@@ -142,25 +151,25 @@ const populatedTab: ProfileArticlesState = {
 
 ## Shared UI and dev baseline
 
-The feature branch includes `dev` at `0f5af00`. The shared list's 1/2/3-column
+The feature branch includes `dev` at `3fc30a4`. The shared list's 1/2/3-column
 grid, 24 px gaps and 40 px pagination gap are reused unchanged.
 
 ArticlesCard now matches the exported square images, 24 px body padding,
 18/18/26 px titles, 290/290/308 px minimum body heights, 8 px action gap and
 50 px controls. The metadata uses a decorative outline bookmark instead of a
-platform-dependent emoji. Pagination is 50 px high, fills the mobile container
-and stays centered at its content width on tablet and desktop.
+platform-dependent emoji. These ArticlesCard changes were approved by its author.
+Pagination is unchanged from dev: height 48 px, radius 8 px and content width.
+PR #22 owns the optional `fullWidthButton` / `fullWidth` presentation variant.
 
-These are shared UI styles and also apply where ArticlesCard and Pagination
-are used outside ProfilePage. Article requests, bookmark handlers, authentication
+The card styles also apply where ArticlesCard is used outside ProfilePage.
+Article requests, bookmark handlers, authentication
 state, hooks and API routes are unchanged from this dev baseline.
 
 Inter is registered once in `app/globals.css`, imported by the root layout.
 The body and global `--font-family` variable provide it throughout the app;
 ProfilePage inherits the font instead of registering it in its CSS module.
 
-Before merging, coordinate the shared changes with ArticlesCard author
-[HannaYastremska](https://github.com/HannaYastremska) and Pagination author
-[chaplyhinviacheslav-sys](https://github.com/chaplyhinviacheslav-sys).
-Their approval is still pending. Decide with them whether these dimensions
-should apply to all consumers or use a profile-specific presentation variant.
+ArticlesCard author [HannaYastremska approved the changes](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/17#pullrequestreview-6537681675).
+Pagination author [requested the separate option in #22](https://github.com/Panasenko-Vitalii-2005/shchodentsi-frontend/pull/17#issuecomment-8184902408).
+Accordingly, this PR contains no changes to Pagination and leaves the component
+implementation in its owner's PR. No changes were pushed to the API branch #20.
