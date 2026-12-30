@@ -1,6 +1,7 @@
 'use client';
 
-import { Field, Form, Formik, FormikHelpers } from 'formik';
+import { ErrorMessage, Field, Form, Formik, FormikHelpers } from 'formik';
+import * as Yup from 'yup';
 import css from './CreateArticleForm.module.css';
 import { useId } from 'react';
 import { fetchCategories } from '@/lib/api/categories';
@@ -22,6 +23,38 @@ const initialValues: ArticleFormValues = {
   img: null,
 };
 
+export const MAX_FILE_SIZE = 1024 * 1024;
+
+const ArticleFormSchema = Yup.object({
+  title: Yup.string()
+    .trim()
+    .required('Введіть заголовок')
+    .min(2, 'Мінімум 2 символи')
+    .max(40, 'Максимум 40 символів'),
+
+  category: Yup.string().required('Оберіть категорію'),
+
+  article: Yup.string()
+    .trim()
+    .required('Введіть текст статті')
+    .min(12, 'Мінімум 12 символів')
+    .max(3000, 'Максимум 3000 символів'),
+
+  img: Yup.mixed<File>()
+    .nullable()
+    .required('Завантажте обкладинку')
+    .test(
+      'fileSize',
+      'Розмір зображення не повинен перевищувати 1 МБ',
+      (file) => !file || file.size <= MAX_FILE_SIZE,
+    )
+    .test(
+      'fileType',
+      'Можна завантажувати лише зображення',
+      (file) => !file || file.type.startsWith('image/'),
+    ),
+});
+
 export default function CreateArticleForm() {
   const fieldId = useId();
 
@@ -41,13 +74,19 @@ export default function CreateArticleForm() {
   });
 
   return (
-    <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+    <Formik
+      initialValues={initialValues}
+      onSubmit={handleSubmit}
+      validationSchema={ArticleFormSchema}
+    >
       <Form className={css.form}>
         <label htmlFor={`${fieldId}-img`} className={css.label}>
           Обкладинка статті
         </label>
 
         <ImageUpload id={`${fieldId}-img`} />
+
+        <ErrorMessage name="img" component="span" className={css.error} />
 
         <label htmlFor={`${fieldId}-title`} className={css.label}>
           Заголовок
@@ -60,6 +99,7 @@ export default function CreateArticleForm() {
           placeholder="Введіть заголовок історії"
           className={css.input}
         />
+        <ErrorMessage name="title" component="span" className={css.error} />
 
         <label htmlFor={`${fieldId}-category`} className={css.label}>
           Категорія
@@ -70,6 +110,8 @@ export default function CreateArticleForm() {
           categories={categories}
           disabled={isPending || isError}
         />
+
+        <ErrorMessage name="category" component="span" className={css.error} />
 
         <label htmlFor={`${fieldId}-article`} className={css.label}>
           Текст статті
@@ -83,6 +125,8 @@ export default function CreateArticleForm() {
           placeholder="Ваша стаття тут"
           className={css.textarea}
         />
+        <ErrorMessage name="article" component="span" className={css.error} />
+
         <div className={css.buttonThumb}>
           <button type="button" className={css.button}>
             Відмінити

@@ -12,7 +12,8 @@ interface ImageUploadProps {
 }
 
 export default function ImageUpload({ id }: ImageUploadProps) {
-  const { values, setFieldValue, setFieldError } = useFormikContext<ArticleFormValues>();
+  const { values, setFieldValue, setFieldError, setFieldTouched } =
+    useFormikContext<ArticleFormValues>();
 
   const [preview, setPreview] = useState('');
 
@@ -29,25 +30,28 @@ export default function ImageUpload({ id }: ImageUploadProps) {
   }, [values.img]);
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const file = event.currentTarget.files?.[0];
 
     if (!file) return;
 
+    setFieldTouched('img', true, false);
+
     if (!file.type.startsWith('image/')) {
-      setFieldError('img', 'Invalid image');
-      event.target.value = '';
+      setFieldValue('img', null, false);
+      setFieldError('img', 'Можна завантажувати лише зображення');
+      event.currentTarget.value = '';
       return;
     }
 
     if (file.size > 1024 * 1024) {
-      setFieldError('img', 'Image size must not exceed 1MB');
-      event.target.value = '';
+      setFieldValue('img', null, false);
+      setFieldError('img', 'Розмір зображення не повинен перевищувати 1 МБ');
+      event.currentTarget.value = '';
       return;
     }
 
-    setFieldError('img', undefined);
     setFieldValue('img', file);
-    event.target.value = '';
+    event.currentTarget.value = '';
   };
 
   return (
@@ -71,6 +75,7 @@ export default function ImageUpload({ id }: ImageUploadProps) {
         accept="image/*"
         onChange={handleImageChange}
         className={css.fileInput}
+        name="img"
       />
     </>
   );

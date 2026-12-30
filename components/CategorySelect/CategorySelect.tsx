@@ -1,7 +1,7 @@
 'use client';
 
 import * as Select from '@radix-ui/react-select';
-import { useFormikContext } from 'formik';
+import { useField } from 'formik';
 
 import type { Category } from '@/lib/api/categories';
 import css from './CategorySelect.module.css';
@@ -12,29 +12,31 @@ interface CategorySelectProps {
   disabled?: boolean;
 }
 
-interface FormValues {
-  category: string;
-}
-
 export default function CategorySelect({ categories, id, disabled = false }: CategorySelectProps) {
-  const { values, setFieldValue, setFieldTouched } = useFormikContext<FormValues>();
-
-  const handleChange = (value: string) => {
-    setFieldValue('category', value);
-  };
+  const [field, meta, helpers] = useField<string>('category');
 
   return (
-    <Select.Root value={values.category} onValueChange={handleChange} disabled={disabled}>
+    <Select.Root
+      value={field.value}
+      onValueChange={(value) => {
+        helpers.setValue(value);
+        helpers.setTouched(true, false);
+      }}
+      disabled={disabled}
+    >
       <Select.Trigger
         id={id}
         className={css.trigger}
         aria-label="Категорія"
-        onBlur={() => setFieldTouched('category', true)}
+        onBlur={() => helpers.setTouched(true)}
+        aria-invalid={meta.touched && Boolean(meta.error)}
       >
         <Select.Value placeholder="Категорія" />
 
         <Select.Icon className={css.icon}>
-          <span />
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons/sprite.svg#icon-keyboard_arrow_up" />
+          </svg>
         </Select.Icon>
       </Select.Trigger>
 

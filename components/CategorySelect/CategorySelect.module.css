@@ -7,7 +7,8 @@
   width: 100%;
   height: 40px;
   padding: 8px;
-  margin-bottom: 24px;
+  /* margin-bottom: 24px; */
+  margin-top: 8px;
 
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 8px;
@@ -31,7 +32,7 @@
 }
 
 .trigger:focus-visible {
-  outline: none;
+  outline-color: #9a00ff;
 }
 
 .trigger:disabled {
@@ -43,22 +44,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 200ms ease;
+}
+
+.icon svg {
   width: 24px;
   height: 24px;
-  flex-shrink: 0;
+  fill: currentColor;
 }
 
-.icon span {
-  width: 7px;
-  height: 7px;
-  border-right: 1px solid #000;
-  border-bottom: 1px solid #000;
-  transform: rotate(45deg);
-  transition: transform 250ms ease;
-}
-
-.trigger[data-state='open'] .icon span {
-  transform: rotate(225deg);
+.trigger[data-state='open'] .icon {
+  transform: rotate(180deg);
 }
 
 .trigger[data-state='open'] {

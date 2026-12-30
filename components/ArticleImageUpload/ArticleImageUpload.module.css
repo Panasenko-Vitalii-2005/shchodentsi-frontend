@@ -4,7 +4,8 @@
   height: 180px;
   object-fit: cover;
   border-radius: 16px;
-  margin-bottom: 24px;
+  /* margin-bottom: 24px; */
+  margin-top: 8px;
 }
 
 .fileInput {
@@ -18,7 +19,8 @@
 
   max-width: 168px;
   height: 32px;
-  margin-bottom: 24px;
+  /* margin-bottom: 24px; */
+  margin-top: 24px;
 
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 8px;
