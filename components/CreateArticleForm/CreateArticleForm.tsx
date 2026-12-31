@@ -1,6 +1,6 @@
 'use client';
 
-import { ErrorMessage, Field, Form, Formik, FormikHelpers } from 'formik';
+import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
 import * as Yup from 'yup';
 import css from './CreateArticleForm.module.css';
 import { useId } from 'react';
@@ -67,7 +67,6 @@ export default function CreateArticleForm() {
     data: categories = [],
     isError,
     isPending,
-    // isLoading,
   } = useQuery({
     queryKey: ['categories'],
     queryFn: fetchCategories,
@@ -78,65 +77,79 @@ export default function CreateArticleForm() {
       initialValues={initialValues}
       onSubmit={handleSubmit}
       validationSchema={ArticleFormSchema}
+      validateOnChange={false}
+      validateOnBlur={true}
     >
-      <Form className={css.form}>
-        <label htmlFor={`${fieldId}-img`} className={css.label}>
-          Обкладинка статті
-        </label>
+      {({ errors, touched, submitCount }) => {
+        return (
+          <Form className={css.form} noValidate>
+            <label htmlFor={`${fieldId}-img`} className={css.label}>
+              Обкладинка статті
+            </label>
 
-        <ImageUpload id={`${fieldId}-img`} />
+            <ImageUpload id={`${fieldId}-img`} />
 
-        <ErrorMessage name="img" component="span" className={css.error} />
+            <ErrorMessage name="img" component="span" className={css.error} />
 
-        <label htmlFor={`${fieldId}-title`} className={css.label}>
-          Заголовок
-        </label>
+            <label htmlFor={`${fieldId}-title`} className={css.label}>
+              Заголовок
+            </label>
 
-        <Field
-          type="text"
-          name="title"
-          id={`${fieldId}-title`}
-          placeholder="Введіть заголовок історії"
-          className={css.input}
-        />
-        <ErrorMessage name="title" component="span" className={css.error} />
+            <Field
+              type="text"
+              name="title"
+              id={`${fieldId}-title`}
+              placeholder="Введіть заголовок історії"
+              className={`${css.input} ${
+                (touched.title || submitCount > 0) && errors.title ? css.error : ''
+              }`}
+              aria-invalid={Boolean((touched.title || submitCount > 0) && errors.title)}
+            />
 
-        <label htmlFor={`${fieldId}-category`} className={css.label}>
-          Категорія
-        </label>
+            <ErrorMessage name="title" component="span" className={css.error} />
 
-        <CategorySelect
-          id={`${fieldId}-category`}
-          categories={categories}
-          disabled={isPending || isError}
-        />
+            <label htmlFor={`${fieldId}-category`} className={css.label}>
+              Категорія
+            </label>
 
-        <ErrorMessage name="category" component="span" className={css.error} />
+            <CategorySelect
+              id={`${fieldId}-category`}
+              categories={categories}
+              disabled={isPending || isError}
+            />
 
-        <label htmlFor={`${fieldId}-article`} className={css.label}>
-          Текст статті
-        </label>
+            <ErrorMessage name="category" component="span" className={css.error} />
 
-        <Field
-          as="textarea"
-          id={`${fieldId}-article`}
-          name="article"
-          rows={5}
-          placeholder="Ваша стаття тут"
-          className={css.textarea}
-        />
-        <ErrorMessage name="article" component="span" className={css.error} />
+            <label htmlFor={`${fieldId}-article`} className={css.label}>
+              Текст статті
+            </label>
 
-        <div className={css.buttonThumb}>
-          <button type="button" className={css.button}>
-            Відмінити
-          </button>
+            <Field
+              as="textarea"
+              id={`${fieldId}-article`}
+              name="article"
+              rows={5}
+              placeholder="Ваша стаття тут"
+              className={`${css.textarea} ${
+                (touched.article || submitCount > 0) && errors.article ? css.error : ''
+              }`}
+              aria-invalid={Boolean((touched.article || submitCount > 0) && errors.article)}
+            />
 
-          <button type="submit" className={css.button}>
-            Зберегти
-          </button>
-        </div>
-      </Form>
+            <ErrorMessage name="article" component="span" className={css.error} />
+
+            <div className={css.buttonThumb}>
+              <button type="button" className={css.button}>
+                Відмінити
+              </button>
+
+              <button type="submit" className={css.button}>
+                Зберегти
+              </button>
+            </div>
+          </Form>
+        );
+      }}
     </Formik>
   );
 }

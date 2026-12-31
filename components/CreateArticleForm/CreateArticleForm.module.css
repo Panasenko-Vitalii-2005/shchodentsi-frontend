@@ -105,14 +105,14 @@
   color: #000;
 }
 
-/* .buttonPending {
+.buttonPending {
   color: #fff;
   border-color: #9a00ff;
   cursor: wait;
   pointer-events: none;
   background-color: #9a00ff;
   opacity: 0.3;
-} */
+}
 
 .input:hover,
 .input:focus,
@@ -125,8 +125,12 @@
 .textarea:active {
   border-color: #9a00ff;
 }
-
-.error {
+/* .errorField {
+  border-color: #b00101;
+  color: #b00101;
+} */
+.error,
+.error::placeholder {
   border-color: #b00101;
   color: #b00101;
 }
@@ -137,7 +141,6 @@ span.error {
   font-weight: 400;
   font-size: 12px;
   line-height: 1.5;
-  color: #b00101;
 }
 
 .button:focus-visible,

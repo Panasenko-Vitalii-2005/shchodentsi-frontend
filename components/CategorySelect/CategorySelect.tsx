@@ -1,7 +1,7 @@
 'use client';
 
 import * as Select from '@radix-ui/react-select';
-import { useField } from 'formik';
+import { useField, useFormikContext } from 'formik';
 
 import type { Category } from '@/lib/api/categories';
 import css from './CategorySelect.module.css';
@@ -14,6 +14,7 @@ interface CategorySelectProps {
 
 export default function CategorySelect({ categories, id, disabled = false }: CategorySelectProps) {
   const [field, meta, helpers] = useField<string>('category');
+  const { submitCount } = useFormikContext();
 
   return (
     <Select.Root
@@ -29,7 +30,7 @@ export default function CategorySelect({ categories, id, disabled = false }: Cat
         className={css.trigger}
         aria-label="Категорія"
         onBlur={() => helpers.setTouched(true)}
-        aria-invalid={meta.touched && Boolean(meta.error)}
+        aria-invalid={Boolean((meta.touched || submitCount > 0) && meta.error)}
       >
         <Select.Value placeholder="Категорія" />
 

@@ -12,8 +12,10 @@ interface ImageUploadProps {
 }
 
 export default function ImageUpload({ id }: ImageUploadProps) {
-  const { values, setFieldValue, setFieldError, setFieldTouched } =
+  const { values, touched, errors, submitCount, setFieldValue, setFieldError, setFieldTouched } =
     useFormikContext<ArticleFormValues>();
+
+  const showImageError = Boolean((touched.img || submitCount > 0) && errors.img);
 
   const [preview, setPreview] = useState('');
 
@@ -62,7 +64,7 @@ export default function ImageUpload({ id }: ImageUploadProps) {
         width={335}
         height={223}
         unoptimized={Boolean(preview)}
-        className={css.preview}
+        className={`${css.preview} ${showImageError ? css.previewError : ''}`}
       />
 
       <label htmlFor={id} className={css.uploadButton}>

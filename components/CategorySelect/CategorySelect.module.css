@@ -40,6 +40,12 @@
   cursor: not-allowed;
 }
 
+.trigger[aria-invalid='true'],
+.trigger[aria-invalid='true'][data-placeholder] {
+  border-color: #b00101;
+  color: #b00101;
+}
+
 .icon {
   display: flex;
   align-items: center;

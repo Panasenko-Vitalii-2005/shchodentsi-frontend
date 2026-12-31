@@ -50,6 +50,10 @@
   background-color: #b84cff;
 }
 
+.previewError {
+  outline: 1px solid #b00101;
+}
+
 @media only screen and (min-width: 768px) {
   .preview {
     min-width: 704px;
