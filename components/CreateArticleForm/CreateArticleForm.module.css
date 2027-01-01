@@ -105,14 +105,14 @@
   color: #000;
 }
 
-.buttonPending {
+/* .buttonPending {
   color: #fff;
   border-color: #9a00ff;
   cursor: wait;
   pointer-events: none;
   background-color: #9a00ff;
   opacity: 0.3;
-}
+} */
 
 .input:hover,
 .input:focus,
@@ -156,6 +156,46 @@ span.error {
   font-size: 16px;
   line-height: 1.5;
   color: rgba(0, 0, 0, 0.6);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* .spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+} */
+
+.loader {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media only screen and (min-width: 768px) {

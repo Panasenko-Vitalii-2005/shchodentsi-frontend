@@ -1,6 +1,6 @@
 'use client';
 
-import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import css from './CreateArticleForm.module.css';
 import { useId } from 'react';
@@ -8,6 +8,10 @@ import { fetchCategories } from '@/lib/api/categories';
 import { useQuery } from '@tanstack/react-query';
 import CategorySelect from '../CategorySelect/CategorySelect';
 import ImageUpload from '../ArticleImageUpload/ArticleImageUpload';
+import { useRouter } from 'next/navigation';
+import axios from 'axios';
+import toast from 'react-hot-toast';
+import { createArticle } from '@/lib/api/articles';
 
 export interface ArticleFormValues {
   title: string;
@@ -58,9 +62,29 @@ const ArticleFormSchema = Yup.object({
 export default function CreateArticleForm() {
   const fieldId = useId();
 
-  const handleSubmit = (values: ArticleFormValues, actions: FormikHelpers<ArticleFormValues>) => {
-    console.log(values);
-    actions.resetForm();
+  const router = useRouter();
+
+  const handleSubmit = async (values: ArticleFormValues) => {
+    if (!values.img) return;
+
+    const formData = new FormData();
+
+    formData.append('img', values.img);
+    formData.append('title', values.title);
+    formData.append('category', values.category);
+    formData.append('article', values.article);
+
+    try {
+      const response = await createArticle(formData);
+
+      router.push(`/articles/${response.data._id}`);
+    } catch (error) {
+      const message = axios.isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message || 'Не вдалося створити статтю. Спробуйте ще раз.');
+    }
   };
 
   const {
@@ -77,10 +101,8 @@ export default function CreateArticleForm() {
       initialValues={initialValues}
       onSubmit={handleSubmit}
       validationSchema={ArticleFormSchema}
-      validateOnChange={false}
-      validateOnBlur={true}
     >
-      {({ errors, touched, submitCount }) => {
+      {({ errors, touched, submitCount, isSubmitting }) => {
         return (
           <Form className={css.form} noValidate>
             <label htmlFor={`${fieldId}-img`} className={css.label}>
@@ -139,12 +161,24 @@ export default function CreateArticleForm() {
             <ErrorMessage name="article" component="span" className={css.error} />
 
             <div className={css.buttonThumb}>
-              <button type="button" className={css.button}>
+              <button
+                type="button"
+                className={css.button}
+                onClick={() => router.back()}
+                disabled={isSubmitting}
+              >
                 Відмінити
               </button>
 
-              <button type="submit" className={css.button}>
-                Зберегти
+              <button type="submit" className={css.button} disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <>
+                    <span className={css.loader} aria-hidden="true" />
+                    Збереження...
+                  </>
+                ) : (
+                  'Зберегти'
+                )}
               </button>
             </div>
           </Form>
