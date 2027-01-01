@@ -30,3 +30,17 @@ export async function fetchRecommendedArticles(
 
   return data.data;
 }
+
+export interface CreateArticleResponse {
+  status: number;
+  message: string;
+  data: {
+    _id: string;
+  };
+}
+
+export async function createArticle(formData: FormData): Promise<CreateArticleResponse> {
+  const { data } = await apiClient.post<CreateArticleResponse>('/articles', formData);
+
+  return data;
+}

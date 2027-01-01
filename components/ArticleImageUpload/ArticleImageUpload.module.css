@@ -1,0 +1,75 @@
+.preview {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  /* margin-bottom: 24px; */
+  margin-top: 8px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 168px;
+  height: 32px;
+  /* margin-bottom: 24px; */
+  margin-top: 24px;
+
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 4px 10px;
+
+  background-color: rgba(0, 0, 0, 0.05);
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
+
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.uploadButton:hover,
+.uploadButton:focus {
+  background-color: #f1deff;
+  border-color: #9a00ff;
+}
+
+.uploadButton:active {
+  background-color: #b84cff;
+}
+
+.previewError {
+  outline: 1px solid #b00101;
+}
+
+@media only screen and (min-width: 768px) {
+  .preview {
+    min-width: 704px;
+    height: 468px;
+  }
+}
+
+@media only screen and (min-width: 1440px) {
+  .preview {
+    min-width: 865px;
+    height: 576px;
+  }
+
+  .uploadButton {
+    min-width: 186px;
+    height: 35px;
+    font-size: 18px;
+  }
+}
